@@ -5,11 +5,10 @@ Cross-language benchmark suite comparing `minesweeper_solver` against other open
 ## Directory Layout
 
 - `corpus/` — Generated board suites (`expert_easy.txt`).
-- `solvers/` — Third-party solver clones/submodules (`DavidNHill/Minesweeper`, `DavidNHill/JSMinesweeper`, etc.).
-- `harnesses/rust/` — Native Rust corpus generator & benchmark harness.
-- `harnesses/java/` — Java harness (for JVM warmup + `System.nanoTime()`).
-- `harnesses/js/` — Node.js harness (for V8 warmup + `performance.now()`).
-- `harnesses/python/` — Python harness.
+- `solvers/` — Third-party solver clones (`Minesweeper`, `puzzles`, etc.).
+- `harnesses/minesweeper_solver/` — Native Rust corpus generator & benchmark harness.
+- `harnesses/davidnhill_minesweeper/` — Java harness for `DavidNHill/Minesweeper`.
+- `harnesses/sgtatham_mines/` — C harness for Simon Tatham's `mines.c`.
 
 ## Corpus Format
 

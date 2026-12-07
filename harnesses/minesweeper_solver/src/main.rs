@@ -80,7 +80,7 @@ fn run_bench(corpus_path: &Path) {
     assert!(!entries.is_empty(), "corpus is empty");
 
     // Warmup
-    let warmup = entries.len().min(200);
+    let warmup = entries.len().min(500);
     for entry in &entries[..warmup] {
         let mut game = Game::from_board(entry.board.clone());
         game.expand_points([entry.start]);
