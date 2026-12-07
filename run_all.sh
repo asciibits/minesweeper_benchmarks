@@ -6,7 +6,7 @@ CORPUS="$ROOT_DIR/corpus/expert_easy.txt"
 
 if [ ! -f "$CORPUS" ]; then
     echo "Generating corpus..."
-    (cd "$ROOT_DIR/harnesses/rust" && cargo run --release -- generate "$CORPUS" 1000)
+    (cd "$ROOT_DIR/harnesses/rust" && cargo run --release -- generate "$CORPUS" 5000)
 fi
 
 echo "Running Rust harness..."

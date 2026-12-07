@@ -1,11 +1,7 @@
-use std::{
-    env, fs,
-    path::Path,
-    time::Instant,
-};
+use std::{env, fs, path::Path, time::Instant};
 
 use minesweeper_solver::{
-    Board, BoardConfig, BoardHunter, DifficultyLevel, Game, HuntCriteria, Point,
+    Board, BoardConfig, BoardHunter, Game, HuntCriteria, Point,
 };
 
 struct CorpusEntry {
@@ -13,13 +9,17 @@ struct CorpusEntry {
     start: Point,
 }
 
+fn splitmix64(mut x: u64) -> u64 {
+    x = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    x = (x ^ (x >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    x = (x ^ (x >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    x ^ (x >> 31)
+}
+
 fn generate_corpus(out_path: &Path, count: usize) {
-    let criteria = HuntCriteria::no_guess()
-        .with_waves(DifficultyLevel::EndgameMineCount, ..=0)
-        .with_waves(DifficultyLevel::MineCount, ..=0)
-        .with_waves(DifficultyLevel::Complex, ..=0);
-    let mut hunter = BoardHunter::new(BoardConfig::EXPERT, criteria);
-    let start = Point::new(15, 7);
+    let config = BoardConfig::EXPERT;
+    let criteria = HuntCriteria::easy();
+    let mut hunter = BoardHunter::new(config, criteria);
 
     if let Some(parent) = out_path.parent() {
         fs::create_dir_all(parent).unwrap();
@@ -28,6 +28,8 @@ fn generate_corpus(out_path: &Path, count: usize) {
     let mut out = String::new();
     for i in 0..count {
         let seed = 0x9E37_79B9_7F4A_7C15u64.wrapping_mul((i as u64) + 1);
+        let r = splitmix64(seed);
+        let start = Point::new((r as u32) % config.width(), ((r >> 32) as u32) % config.height());
         let hunted = hunter.hunt(start, seed).unwrap();
         let b = hunted.board();
         out.push_str(&format!(
@@ -116,7 +118,7 @@ fn main() {
                 .get(2)
                 .map(Path::new)
                 .unwrap_or_else(|| Path::new("../../corpus/expert_easy.txt"));
-            let count: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(1_000);
+            let count: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(5_000);
             generate_corpus(out, count);
         }
         Some("bench") => {
