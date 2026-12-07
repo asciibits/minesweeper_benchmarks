@@ -1,0 +1,7 @@
+[package]
+name = "minesweeper_bench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+minesweeper_solver = { path = "../../../minesweeper_solver" }
