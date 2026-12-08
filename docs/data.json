@@ -22,9 +22,9 @@
       "won": 1000,
       "boards": 1000,
       "winPct": 100.0,
-      "total": "21.31ms",
-      "avgBoard": 21.31,
-      "avgWon": 21.29
+      "total": "22.24ms",
+      "avgBoard": 22.24,
+      "avgWon": 22.22
     },
     {
       "corpus": "expert_hard_ng",
@@ -32,9 +32,9 @@
       "won": 200,
       "boards": 200,
       "winPct": 100.0,
-      "total": "12.70ms",
-      "avgBoard": 63.48,
-      "avgWon": 63.45
+      "total": "12.58ms",
+      "avgBoard": 62.89,
+      "avgWon": 62.86
     },
     {
       "corpus": "expert_rand_zero",
@@ -42,9 +42,9 @@
       "won": 493,
       "boards": 1000,
       "winPct": 49.3,
-      "total": "46.21ms",
-      "avgBoard": 46.21,
-      "avgWon": 44.71
+      "total": "43.89ms",
+      "avgBoard": 43.89,
+      "avgWon": 42.75
     },
     {
       "corpus": "expert_rand_safe",
@@ -52,9 +52,9 @@
       "won": 340,
       "boards": 1000,
       "winPct": 34.0,
-      "total": "38.54ms",
-      "avgBoard": 38.54,
-      "avgWon": 50.75
+      "total": "37.71ms",
+      "avgBoard": 37.71,
+      "avgWon": 50.04
     },
     {
       "corpus": "beginner",
@@ -62,9 +62,9 @@
       "won": 963,
       "boards": 1000,
       "winPct": 96.3,
-      "total": "5.68ms",
-      "avgBoard": 5.68,
-      "avgWon": 5.6
+      "total": "4.52ms",
+      "avgBoard": 4.52,
+      "avgWon": 4.47
     },
     {
       "corpus": "intermed",
@@ -72,9 +72,9 @@
       "won": 869,
       "boards": 1000,
       "winPct": 86.9,
-      "total": "13.67ms",
-      "avgBoard": 13.67,
-      "avgWon": 13.51
+      "total": "13.71ms",
+      "avgBoard": 13.71,
+      "avgWon": 13.52
     },
     {
       "corpus": "large_50",
@@ -82,9 +82,9 @@
       "won": 63,
       "boards": 200,
       "winPct": 31.5,
-      "total": "31.29ms",
-      "avgBoard": 156.43,
-      "avgWon": 132.34
+      "total": "30.67ms",
+      "avgBoard": 153.36,
+      "avgWon": 123.67
     },
     {
       "corpus": "expert_dense",
@@ -92,9 +92,9 @@
       "won": 133,
       "boards": 200,
       "winPct": 66.5,
-      "total": "6.96ms",
-      "avgBoard": 34.79,
-      "avgWon": 36.3
+      "total": "6.98ms",
+      "avgBoard": 34.91,
+      "avgWon": 36.78
     },
     {
       "corpus": "expert_easy",
@@ -102,9 +102,9 @@
       "won": 1000,
       "boards": 1000,
       "winPct": 100.0,
-      "total": "0.68s",
-      "avgBoard": 678.83,
-      "avgWon": 678.57
+      "total": "0.69s",
+      "avgBoard": 694.05,
+      "avgWon": 693.66
     },
     {
       "corpus": "expert_hard_ng",
@@ -113,8 +113,8 @@
       "boards": 200,
       "winPct": 100.0,
       "total": "0.31s",
-      "avgBoard": 1556.52,
-      "avgWon": 1555.95
+      "avgBoard": 1552.86,
+      "avgWon": 1552.45
     },
     {
       "corpus": "expert_rand_zero",
@@ -122,9 +122,9 @@
       "won": 522,
       "boards": 1000,
       "winPct": 52.2,
-      "total": "5.68s",
-      "avgBoard": 5681.65,
-      "avgWon": 5744.36
+      "total": "5.75s",
+      "avgBoard": 5751.65,
+      "avgWon": 5791.15
     },
     {
       "corpus": "expert_rand_safe",
@@ -132,9 +132,9 @@
       "won": 383,
       "boards": 1000,
       "winPct": 38.3,
-      "total": "4.84s",
-      "avgBoard": 4841.43,
-      "avgWon": 5848.78
+      "total": "4.83s",
+      "avgBoard": 4830.91,
+      "avgWon": 5807.44
     },
     {
       "corpus": "beginner",
@@ -143,8 +143,8 @@
       "boards": 1000,
       "winPct": 96.8,
       "total": "0.34s",
-      "avgBoard": 338.62,
-      "avgWon": 335.89
+      "avgBoard": 335.63,
+      "avgWon": 332.82
     },
     {
       "corpus": "intermed",
@@ -152,9 +152,9 @@
       "won": 867,
       "boards": 1000,
       "winPct": 86.7,
-      "total": "0.80s",
-      "avgBoard": 801.3,
-      "avgWon": 638.08
+      "total": "0.77s",
+      "avgBoard": 772.28,
+      "avgWon": 622.92
     },
     {
       "corpus": "large_50",
@@ -162,9 +162,9 @@
       "won": 61,
       "boards": 200,
       "winPct": 30.5,
-      "total": "2.32s",
-      "avgBoard": 11582.59,
-      "avgWon": 15122.24
+      "total": "2.20s",
+      "avgBoard": 10983.12,
+      "avgWon": 14484.54
     },
     {
       "corpus": "expert_dense",
@@ -172,9 +172,9 @@
       "won": 139,
       "boards": 200,
       "winPct": 69.5,
-      "total": "0.68s",
-      "avgBoard": 3395.83,
-      "avgWon": 3898.0
+      "total": "0.58s",
+      "avgBoard": 2914.67,
+      "avgWon": 3273.72
     },
     {
       "corpus": "expert_easy",
@@ -182,9 +182,9 @@
       "won": 1000,
       "boards": 1000,
       "winPct": 100.0,
-      "total": "232.30ms",
-      "avgBoard": 232.3,
-      "avgWon": 232.25
+      "total": "232.41ms",
+      "avgBoard": 232.41,
+      "avgWon": 232.32
     },
     {
       "corpus": "expert_hard_ng",
@@ -192,9 +192,9 @@
       "won": 103,
       "boards": 200,
       "winPct": 51.5,
-      "total": "46.11ms",
-      "avgBoard": 230.57,
-      "avgWon": 263.61
+      "total": "45.61ms",
+      "avgBoard": 228.04,
+      "avgWon": 260.63
     },
     {
       "corpus": "expert_rand_zero",
@@ -202,9 +202,9 @@
       "won": 139,
       "boards": 1000,
       "winPct": 13.9,
-      "total": "161.73ms",
-      "avgBoard": 161.73,
-      "avgWon": 229.22
+      "total": "158.93ms",
+      "avgBoard": 158.93,
+      "avgWon": 224.73
     },
     {
       "corpus": "expert_rand_safe",
@@ -212,9 +212,9 @@
       "won": 30,
       "boards": 1000,
       "winPct": 3.0,
-      "total": "32.34ms",
-      "avgBoard": 32.34,
-      "avgWon": 226.73
+      "total": "33.00ms",
+      "avgBoard": 33.0,
+      "avgWon": 229.35
     },
     {
       "corpus": "beginner",
@@ -222,9 +222,9 @@
       "won": 897,
       "boards": 1000,
       "winPct": 89.7,
-      "total": "24.51ms",
-      "avgBoard": 24.51,
-      "avgWon": 25.08
+      "total": "21.09ms",
+      "avgBoard": 21.09,
+      "avgWon": 21.66
     },
     {
       "corpus": "intermed",
@@ -232,9 +232,9 @@
       "won": 672,
       "boards": 1000,
       "winPct": 67.2,
-      "total": "94.57ms",
-      "avgBoard": 94.57,
-      "avgWon": 101.47
+      "total": "92.62ms",
+      "avgBoard": 92.62,
+      "avgWon": 99.48
     },
     {
       "corpus": "large_50",
@@ -242,9 +242,9 @@
       "won": 8,
       "boards": 200,
       "winPct": 4.0,
-      "total": "341.68ms",
-      "avgBoard": 1708.38,
-      "avgWon": 2070.75
+      "total": "335.91ms",
+      "avgBoard": 1679.57,
+      "avgWon": 2053.74
     },
     {
       "corpus": "expert_dense",
@@ -252,9 +252,9 @@
       "won": 23,
       "boards": 200,
       "winPct": 11.5,
-      "total": "36.39ms",
-      "avgBoard": 181.93,
-      "avgWon": 221.34
+      "total": "36.46ms",
+      "avgBoard": 182.29,
+      "avgWon": 219.72
     },
     {
       "corpus": "expert_easy",
@@ -262,9 +262,9 @@
       "won": 1000,
       "boards": 1000,
       "winPct": 100.0,
-      "total": "16.59s",
-      "avgBoard": 16590.17,
-      "avgWon": 16590.12
+      "total": "16.37s",
+      "avgBoard": 16366.86,
+      "avgWon": 16366.81
     },
     {
       "corpus": "expert_hard_ng",
@@ -272,9 +272,9 @@
       "won": 200,
       "boards": 200,
       "winPct": 100.0,
-      "total": "8.72s",
-      "avgBoard": 43612.02,
-      "avgWon": 43611.88
+      "total": "8.96s",
+      "avgBoard": 44801.24,
+      "avgWon": 44801.07
     },
     {
       "corpus": "expert_rand_zero",
@@ -282,9 +282,9 @@
       "won": 144,
       "boards": 1000,
       "winPct": 14.4,
-      "total": "17.82s",
-      "avgBoard": 17823.42,
-      "avgWon": 17656.34
+      "total": "18.07s",
+      "avgBoard": 18074.31,
+      "avgWon": 17856.44
     },
     {
       "corpus": "expert_rand_safe",
@@ -292,9 +292,9 @@
       "won": 30,
       "boards": 1000,
       "winPct": 3.0,
-      "total": "4.00s",
-      "avgBoard": 3995.93,
-      "avgWon": 16745.97
+      "total": "3.91s",
+      "avgBoard": 3913.86,
+      "avgWon": 16466.89
     },
     {
       "corpus": "beginner",
@@ -302,9 +302,9 @@
       "won": 899,
       "boards": 1000,
       "winPct": 89.9,
-      "total": "791.53ms",
-      "avgBoard": 791.53,
-      "avgWon": 677.78
+      "total": "681.26ms",
+      "avgBoard": 681.26,
+      "avgWon": 583.58
     },
     {
       "corpus": "intermed",
@@ -312,9 +312,9 @@
       "won": 675,
       "boards": 1000,
       "winPct": 67.5,
-      "total": "3.94s",
-      "avgBoard": 3944.29,
-      "avgWon": 3614.12
+      "total": "3.97s",
+      "avgBoard": 3968.37,
+      "avgWon": 3639.39
     },
     {
       "corpus": "large_50",
@@ -322,9 +322,9 @@
       "won": 11,
       "boards": 200,
       "winPct": 5.5,
-      "total": "25.52s",
-      "avgBoard": 127599.24,
-      "avgWon": 125804.14
+      "total": "25.73s",
+      "avgBoard": 128626.72,
+      "avgWon": 128656.6
     },
     {
       "corpus": "expert_dense",
@@ -332,9 +332,9 @@
       "won": 30,
       "boards": 200,
       "winPct": 15.0,
-      "total": "7.83s",
-      "avgBoard": 39153.75,
-      "avgWon": 26018.8
+      "total": "7.78s",
+      "avgBoard": 38884.0,
+      "avgWon": 26242.07
     },
     {
       "corpus": "expert_easy",
@@ -342,9 +342,9 @@
       "won": 997,
       "boards": 1000,
       "winPct": 99.7,
-      "total": "29.34s",
-      "avgBoard": 29336.02,
-      "avgWon": 29375.91
+      "total": "29.87s",
+      "avgBoard": 29868.8,
+      "avgWon": 29909.22
     },
     {
       "corpus": "expert_hard_ng",
@@ -352,9 +352,9 @@
       "won": 190,
       "boards": 200,
       "winPct": 95.0,
-      "total": "6.33s",
-      "avgBoard": 31642.24,
-      "avgWon": 32328.58
+      "total": "6.29s",
+      "avgBoard": 31459.71,
+      "avgWon": 32124.48
     },
     {
       "corpus": "expert_rand_zero",
@@ -362,9 +362,9 @@
       "won": 448,
       "boards": 1000,
       "winPct": 44.8,
-      "total": "25.25s",
-      "avgBoard": 25245.95,
-      "avgWon": 29616.05
+      "total": "24.87s",
+      "avgBoard": 24872.36,
+      "avgWon": 29126.6
     },
     {
       "corpus": "expert_rand_safe",
@@ -372,9 +372,9 @@
       "won": 300,
       "boards": 1000,
       "winPct": 30.0,
-      "total": "17.50s",
-      "avgBoard": 17498.78,
-      "avgWon": 30242.07
+      "total": "17.19s",
+      "avgBoard": 17185.74,
+      "avgWon": 29691.4
     },
     {
       "corpus": "beginner",
@@ -382,9 +382,9 @@
       "won": 968,
       "boards": 1000,
       "winPct": 96.8,
-      "total": "403.44ms",
-      "avgBoard": 403.44,
-      "avgWon": 407.8
+      "total": "401.03ms",
+      "avgBoard": 401.03,
+      "avgWon": 405.23
     },
     {
       "corpus": "intermed",
@@ -392,9 +392,9 @@
       "won": 861,
       "boards": 1000,
       "winPct": 86.1,
-      "total": "5.57s",
-      "avgBoard": 5566.76,
-      "avgWon": 5699.28
+      "total": "5.48s",
+      "avgBoard": 5478.0,
+      "avgWon": 5608.55
     },
     {
       "corpus": "large_50",
@@ -402,9 +402,9 @@
       "won": 49,
       "boards": 200,
       "winPct": 24.5,
-      "total": "140.98s",
-      "avgBoard": 704883.06,
-      "avgWon": 760013.7
+      "total": "139.90s",
+      "avgBoard": 699501.75,
+      "avgWon": 753926.54
     },
     {
       "corpus": "expert_dense",
@@ -412,9 +412,9 @@
       "won": 120,
       "boards": 200,
       "winPct": 60.0,
-      "total": "7.02s",
-      "avgBoard": 35097.46,
-      "avgWon": 37850.88
+      "total": "7.06s",
+      "avgBoard": 35294.51,
+      "avgWon": 38050.44
     },
     {
       "corpus": "expert_easy",
@@ -422,9 +422,9 @@
       "won": 456,
       "boards": 1000,
       "winPct": 45.6,
-      "total": "57.96ms",
-      "avgBoard": 57.96,
-      "avgWon": 85.59
+      "total": "60.36ms",
+      "avgBoard": 60.36,
+      "avgWon": 89.18
     },
     {
       "corpus": "expert_hard_ng",
@@ -432,8 +432,8 @@
       "won": 0,
       "boards": 200,
       "winPct": 0.0,
-      "total": "12.03ms",
-      "avgBoard": 60.14,
+      "total": "9.37ms",
+      "avgBoard": 46.84,
       "avgWon": 0.0
     },
     {
@@ -442,9 +442,9 @@
       "won": 50,
       "boards": 1000,
       "winPct": 5.0,
-      "total": "46.73ms",
-      "avgBoard": 46.73,
-      "avgWon": 91.93
+      "total": "42.47ms",
+      "avgBoard": 42.47,
+      "avgWon": 83.58
     },
     {
       "corpus": "expert_rand_safe",
@@ -452,9 +452,9 @@
       "won": 10,
       "boards": 1000,
       "winPct": 1.0,
-      "total": "12.84ms",
-      "avgBoard": 12.84,
-      "avgWon": 130.02
+      "total": "9.41ms",
+      "avgBoard": 9.41,
+      "avgWon": 91.61
     },
     {
       "corpus": "beginner",
@@ -472,9 +472,9 @@
       "won": 519,
       "boards": 1000,
       "winPct": 51.9,
-      "total": "18.18ms",
-      "avgBoard": 18.18,
-      "avgWon": 19.68
+      "total": "19.20ms",
+      "avgBoard": 19.2,
+      "avgWon": 20.02
     },
     {
       "corpus": "large_50",
@@ -482,9 +482,9 @@
       "won": 1,
       "boards": 200,
       "winPct": 0.5,
-      "total": "138.48ms",
-      "avgBoard": 692.38,
-      "avgWon": 750.47
+      "total": "139.85ms",
+      "avgBoard": 699.25,
+      "avgWon": 760.88
     },
     {
       "corpus": "expert_dense",
@@ -492,8 +492,8 @@
       "won": 0,
       "boards": 200,
       "winPct": 0.0,
-      "total": "5.03ms",
-      "avgBoard": 25.17,
+      "total": "5.15ms",
+      "avgBoard": 25.77,
       "avgWon": 0.0
     }
   ]
