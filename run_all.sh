@@ -113,51 +113,51 @@ ensure_repo() {
     fi
 }
 
-ensure_repo "$SOLVERS_DIR/minesweeper_solver" "https://github.com/asciibits/minesweeper_solver.git"
+ensure_repo "$SOLVERS_DIR/asciibits" "https://github.com/asciibits/minesweeper_solver.git"
 if [ "$RUN_DAVIDNHILL" = "1" ]; then
-    ensure_repo "$SOLVERS_DIR/Minesweeper" "https://github.com/DavidNHill/Minesweeper.git"
+    ensure_repo "$SOLVERS_DIR/davidnhill" "https://github.com/DavidNHill/Minesweeper.git"
 fi
 if [ "$RUN_TATHAM" = "1" ]; then
-    ensure_repo "$SOLVERS_DIR/puzzles" "https://git.tartarus.org/simon/puzzles.git"
+    ensure_repo "$SOLVERS_DIR/tatham" "https://git.tartarus.org/simon/puzzles.git"
 fi
 if [ "$RUN_JESPER" = "1" ]; then
-    ensure_repo "$SOLVERS_DIR/minesweeper-rs" "https://github.com/jesper-olsen/minesweeper-rs.git"
+    ensure_repo "$SOLVERS_DIR/jesper" "https://github.com/jesper-olsen/minesweeper-rs.git"
 fi
 if [ "$RUN_STARWORT" = "1" ]; then
-    ensure_repo "$SOLVERS_DIR/minesweeprs" "https://github.com/Starwort/minesweeprs.git"
+    ensure_repo "$SOLVERS_DIR/starwort" "https://github.com/Starwort/minesweeprs.git"
 fi
 
 if [ ! -f "$CORPUS_EASY" ]; then
     echo "Generating corpus (expert_easy, 1000)..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate "$CORPUS_EASY" 1000 easy)
+    (cd "$ROOT_DIR/generator" && cargo run --release -- generate "$CORPUS_EASY" 1000 easy)
 fi
 if [ ! -f "$CORPUS_HARD_NG" ]; then
     echo "Generating corpus (expert_hard_noguess, 200)..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate "$CORPUS_HARD_NG" 200 hard_noguess)
+    (cd "$ROOT_DIR/generator" && cargo run --release -- generate "$CORPUS_HARD_NG" 200 hard_noguess)
 fi
 if [ ! -f "$CORPUS_RAND_ZERO" ]; then
     echo "Generating corpus (expert_random_zero, 1000)..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_RAND_ZERO" 1000 zero 30 16 99)
+    (cd "$ROOT_DIR/generator" && cargo run --release -- generate_random "$CORPUS_RAND_ZERO" 1000 zero 30 16 99)
 fi
 if [ ! -f "$CORPUS_RAND_SAFE" ]; then
     echo "Generating corpus (expert_random_safe, 1000)..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_RAND_SAFE" 1000 safe 30 16 99)
+    (cd "$ROOT_DIR/generator" && cargo run --release -- generate_random "$CORPUS_RAND_SAFE" 1000 safe 30 16 99)
 fi
 if [ ! -f "$CORPUS_BEGINNER" ]; then
     echo "Generating corpus (beginner, 1000)..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_BEGINNER" 1000 zero 9 9 10)
+    (cd "$ROOT_DIR/generator" && cargo run --release -- generate_random "$CORPUS_BEGINNER" 1000 zero 9 9 10)
 fi
 if [ ! -f "$CORPUS_INTERMED" ]; then
     echo "Generating corpus (intermediate, 1000)..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_INTERMED" 1000 zero 16 16 40)
+    (cd "$ROOT_DIR/generator" && cargo run --release -- generate_random "$CORPUS_INTERMED" 1000 zero 16 16 40)
 fi
 if [ ! -f "$CORPUS_LARGE" ]; then
     echo "Generating corpus (large_50x50, 200)..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_LARGE" 200 zero 50 50 500)
+    (cd "$ROOT_DIR/generator" && cargo run --release -- generate_random "$CORPUS_LARGE" 200 zero 50 50 500)
 fi
 if [ ! -f "$CORPUS_DENSE" ]; then
     echo "Generating corpus (expert_dense_125, 200)..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate "$CORPUS_DENSE" 200 dense)
+    (cd "$ROOT_DIR/generator" && cargo run --release -- generate "$CORPUS_DENSE" 200 dense)
 fi
 
 CORPUSES=(
@@ -215,24 +215,24 @@ add_row() {
 # 1. minesweeper_solver (Rust)
 if [ "$RUN_ASCIIBITS" = "1" ]; then
     echo "Compiling minesweeper_solver (Rust)..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
+    (cd "$ROOT_DIR/harnesses/asciibits" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
     for entry in "${CORPUSES[@]}"; do
         cname="${entry%%:*}"
         cpath="${entry#*:}"
         echo "Running minesweeper_solver (Rust) [$cname]..." >&2
-        RUST_OUT="$("$ROOT_DIR/harnesses/minesweeper_solver/target/release/minesweeper_bench" bench "$cpath")"
+        RUST_OUT="$("$ROOT_DIR/harnesses/asciibits/target/release/minesweeper_bench" bench "$cpath")"
         add_row "$cname" "asciibits/minesweeper_solver" "Rust" "$RUST_OUT"
     done
 fi
 
 # 2. DavidNHill/Minesweeper (Java)
-if [ "$RUN_DAVIDNHILL" = "1" ] && command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/Minesweeper" ]; then
-    JAVA_OUT="$ROOT_DIR/harnesses/davidnhill_minesweeper/out"
+if [ "$RUN_DAVIDNHILL" = "1" ] && command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/davidnhill" ]; then
+    JAVA_OUT="$ROOT_DIR/harnesses/davidnhill/out"
     JAVA_SRC_DIRS=(
-        "$ROOT_DIR/solvers/Minesweeper/Asynchronous/src"
-        "$ROOT_DIR/solvers/Minesweeper/MinesweeperGameState/src"
-        "$ROOT_DIR/solvers/Minesweeper/MineSweeperSolver/src"
-        "$ROOT_DIR/harnesses/davidnhill_minesweeper/src"
+        "$ROOT_DIR/solvers/davidnhill/Asynchronous/src"
+        "$ROOT_DIR/solvers/davidnhill/MinesweeperGameState/src"
+        "$ROOT_DIR/solvers/davidnhill/MineSweeperSolver/src"
+        "$ROOT_DIR/harnesses/davidnhill/src"
     )
     if [ ! -f "$JAVA_OUT/Main.class" ] || [ -n "$(find "${JAVA_SRC_DIRS[@]}" -name "*.java" -newer "$JAVA_OUT/Main.class" -print -quit)" ]; then
         echo "Compiling DavidNHill/Minesweeper (Java)..." >&2
@@ -247,32 +247,32 @@ if [ "$RUN_DAVIDNHILL" = "1" ] && command -v javac >/dev/null 2>&1 && command -v
         add_row "$cname" "DavidNHill/Minesweeper" "Java" "$JAVA_RES"
     done
 else
-    echo "Skipping DavidNHill/Minesweeper harness (javac/java or solvers/Minesweeper not found)" >&2
+    echo "Skipping DavidNHill/Minesweeper harness (javac/java or solvers/davidnhill not found)" >&2
 fi
 
 # 3. Simon Tatham mines.c (C)
-if [ "$RUN_TATHAM" = "1" ] && command -v gcc >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/puzzles" ]; then
-    C_OUT="$ROOT_DIR/harnesses/sgtatham_mines/build"
+if [ "$RUN_TATHAM" = "1" ] && command -v gcc >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/tatham" ]; then
+    C_OUT="$ROOT_DIR/harnesses/tatham/build"
     C_BIN="$C_OUT/mines_bench"
-    if [ ! -f "$C_BIN" ] || [ "$ROOT_DIR/harnesses/sgtatham_mines/main.c" -nt "$C_BIN" ] || \
-        [ -n "$(find "$ROOT_DIR/solvers/puzzles" -maxdepth 1 \( -name "*.c" -o -name "*.h" \) -newer "$C_BIN" -print -quit)" ]; then
+    if [ ! -f "$C_BIN" ] || [ "$ROOT_DIR/harnesses/tatham/main.c" -nt "$C_BIN" ] || \
+        [ -n "$(find "$ROOT_DIR/solvers/tatham" -maxdepth 1 \( -name "*.c" -o -name "*.h" \) -newer "$C_BIN" -print -quit)" ]; then
         echo "Compiling Simon Tatham mines.c (C)..." >&2
         mkdir -p "$C_OUT"
-        gcc -O3 -march=native -flto -w -I "$ROOT_DIR/solvers/puzzles" \
-            "$ROOT_DIR/harnesses/sgtatham_mines/main.c" \
-            "$ROOT_DIR/solvers/puzzles/malloc.c" \
-            "$ROOT_DIR/solvers/puzzles/misc.c" \
-            "$ROOT_DIR/solvers/puzzles/random.c" \
-            "$ROOT_DIR/solvers/puzzles/tree234.c" \
-            "$ROOT_DIR/solvers/puzzles/dsf.c" \
-            "$ROOT_DIR/solvers/puzzles/grid.c" \
-            "$ROOT_DIR/solvers/puzzles/hat.c" \
-            "$ROOT_DIR/solvers/puzzles/spectre.c" \
-            "$ROOT_DIR/solvers/puzzles/penrose.c" \
-            "$ROOT_DIR/solvers/puzzles/penrose-legacy.c" \
-            "$ROOT_DIR/solvers/puzzles/midend.c" \
-            "$ROOT_DIR/solvers/puzzles/version.c" \
-            "$ROOT_DIR/solvers/puzzles/nullfe.c" \
+        gcc -O3 -march=native -flto -w -I "$ROOT_DIR/solvers/tatham" \
+            "$ROOT_DIR/harnesses/tatham/main.c" \
+            "$ROOT_DIR/solvers/tatham/malloc.c" \
+            "$ROOT_DIR/solvers/tatham/misc.c" \
+            "$ROOT_DIR/solvers/tatham/random.c" \
+            "$ROOT_DIR/solvers/tatham/tree234.c" \
+            "$ROOT_DIR/solvers/tatham/dsf.c" \
+            "$ROOT_DIR/solvers/tatham/grid.c" \
+            "$ROOT_DIR/solvers/tatham/hat.c" \
+            "$ROOT_DIR/solvers/tatham/spectre.c" \
+            "$ROOT_DIR/solvers/tatham/penrose.c" \
+            "$ROOT_DIR/solvers/tatham/penrose-legacy.c" \
+            "$ROOT_DIR/solvers/tatham/midend.c" \
+            "$ROOT_DIR/solvers/tatham/version.c" \
+            "$ROOT_DIR/solvers/tatham/nullfe.c" \
             -lm -o "$C_BIN"
     fi
     for entry in "${CORPUSES[@]}"; do
@@ -283,23 +283,23 @@ if [ "$RUN_TATHAM" = "1" ] && command -v gcc >/dev/null 2>&1 && [ -d "$ROOT_DIR/
         add_row "$cname" "Simon Tatham mines.c" "C" "$C_RES"
     done
 else
-    echo "Skipping Simon Tatham mines.c harness (gcc or solvers/puzzles not found)" >&2
+    echo "Skipping Simon Tatham mines.c harness (gcc or solvers/tatham not found)" >&2
 fi
 
 # 4. Starwort/minesweeprs (Rust, optional - pass --starwort or --all to include)
 if [ "$RUN_STARWORT" = "1" ]; then
-    if [ -d "$ROOT_DIR/solvers/minesweeprs" ]; then
+    if [ -d "$ROOT_DIR/solvers/starwort" ]; then
         echo "Compiling Starwort/minesweeprs (Rust)..." >&2
-        (cd "$ROOT_DIR/harnesses/starwort_minesweeprs" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
+        (cd "$ROOT_DIR/harnesses/starwort" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
         for entry in "${CORPUSES[@]}"; do
             cname="${entry%%:*}"
             cpath="${entry#*:}"
             echo "Running Starwort/minesweeprs (Rust) [$cname]..." >&2
-            STARWORT_RES="$("$ROOT_DIR/harnesses/starwort_minesweeprs/target/release/starwort_minesweeprs_bench" "$cpath" | tail -n 1)"
+            STARWORT_RES="$("$ROOT_DIR/harnesses/starwort/target/release/starwort_minesweeprs_bench" "$cpath" | tail -n 1)"
             add_row "$cname" "Starwort/minesweeprs" "Rust" "$STARWORT_RES"
         done
     else
-        echo "Skipping Starwort/minesweeprs harness (solvers/minesweeprs not found)" >&2
+        echo "Skipping Starwort/minesweeprs harness (solvers/starwort not found)" >&2
     fi
 else
     echo "Skipping Starwort/minesweeprs (pass --starwort or --all to include)" >&2
@@ -307,18 +307,18 @@ fi
 
 # 5. jesper-olsen/minesweeper-rs (Rust, optional - pass --jesper or --all to include)
 if [ "$RUN_JESPER" = "1" ]; then
-    if [ -d "$ROOT_DIR/solvers/minesweeper-rs" ]; then
+    if [ -d "$ROOT_DIR/solvers/jesper" ]; then
         echo "Compiling jesper-olsen/minesweeper-rs (Rust)..." >&2
-        (cd "$ROOT_DIR/harnesses/minesweeper_rs" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
+        (cd "$ROOT_DIR/harnesses/jesper" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
         for entry in "${CORPUSES[@]}"; do
             cname="${entry%%:*}"
             cpath="${entry#*:}"
             echo "Running jesper-olsen/minesweeper-rs (Rust) [$cname]..." >&2
-            RS_RES="$("$ROOT_DIR/harnesses/minesweeper_rs/target/release/minesweeper_rs_bench" "$cpath" | tail -n 1)"
+            RS_RES="$("$ROOT_DIR/harnesses/jesper/target/release/minesweeper_rs_bench" "$cpath" | tail -n 1)"
             add_row "$cname" "jesper-olsen/minesweeper" "Rust" "$RS_RES"
         done
     else
-        echo "Skipping jesper-olsen/minesweeper-rs harness (solvers/minesweeper-rs not found)" >&2
+        echo "Skipping jesper-olsen/minesweeper-rs harness (solvers/jesper not found)" >&2
     fi
 else
     echo "Skipping jesper-olsen/minesweeper-rs (pass --jesper or --all to include)" >&2
@@ -326,12 +326,12 @@ fi
 
 # 6. Minimal C++20 deterministic baseline
 if [ "$RUN_TINYAI" = "1" ] && command -v g++ >/dev/null 2>&1; then
-    CPP_OUT="$ROOT_DIR/harnesses/cpp_deterministic/build"
+    CPP_OUT="$ROOT_DIR/harnesses/tinyai/build"
     CPP_BIN="$CPP_OUT/cpp_bench"
-    if [ ! -f "$CPP_BIN" ] || [ "$ROOT_DIR/harnesses/cpp_deterministic/main.cpp" -nt "$CPP_BIN" ]; then
+    if [ ! -f "$CPP_BIN" ] || [ "$ROOT_DIR/harnesses/tinyai/main.cpp" -nt "$CPP_BIN" ]; then
         echo "Compiling cpp_deterministic (C++20)..." >&2
         mkdir -p "$CPP_OUT"
-        g++ -O3 -std=c++20 -march=native -flto "$ROOT_DIR/harnesses/cpp_deterministic/main.cpp" -o "$CPP_BIN"
+        g++ -O3 -std=c++20 -march=native -flto "$ROOT_DIR/harnesses/tinyai/main.cpp" -o "$CPP_BIN"
     fi
     for entry in "${CORPUSES[@]}"; do
         cname="${entry%%:*}"

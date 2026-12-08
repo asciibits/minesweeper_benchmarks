@@ -1,13 +1,6 @@
-use std::{env, fs, path::Path, time::Instant};
+use std::{env, fs, path::Path};
 
-use minesweeper_solver::{
-    Board, BoardConfig, BoardHunter, Game, HuntCriteria, Point,
-};
-
-struct CorpusEntry {
-    board: Board,
-    start: Point,
-}
+use minesweeper_solver::{BoardConfig, BoardHunter, HuntCriteria, Point};
 
 fn splitmix64(mut x: u64) -> u64 {
     x = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
@@ -24,7 +17,7 @@ fn generate_corpus(out_path: &Path, count: usize, mode: &str) {
         ),
         "dense" => (
             BoardConfig::new(30, 16, 125),
-            HuntCriteria::new().with_guesses(..=2),
+            HuntCriteria::no_guess().with_guesses(..=2),
         ),
         _ => (BoardConfig::EXPERT, HuntCriteria::easy()),
     };
@@ -66,7 +59,6 @@ fn generate_random_corpus(
     h: u32,
     mines: usize,
 ) {
-
     if let Some(parent) = out_path.parent() {
         fs::create_dir_all(parent).unwrap();
     }
@@ -96,7 +88,6 @@ fn generate_random_corpus(
             }
         }
 
-        // Fisher-Yates shuffle for first `mines` elements
         for j in 0..mines {
             rng = splitmix64(rng);
             let k = j + (rng as usize) % (candidates.len() - j);
@@ -113,92 +104,6 @@ fn generate_random_corpus(
     println!("Generated {count} random boards -> {}", out_path.display());
 }
 
-fn load_corpus(path: &Path) -> Vec<CorpusEntry> {
-    let text = fs::read_to_string(path).unwrap();
-    text.lines()
-        .filter(|l| !l.trim().is_empty())
-        .map(|line| {
-            let mut parts = line.split_whitespace();
-            let w: u32 = parts.next().unwrap().parse().unwrap();
-            let h: u32 = parts.next().unwrap().parse().unwrap();
-            let _m: u32 = parts.next().unwrap().parse().unwrap();
-            let sx: u32 = parts.next().unwrap().parse().unwrap();
-            let sy: u32 = parts.next().unwrap().parse().unwrap();
-            let mines: Vec<Point> = parts
-                .map(|tok| {
-                    let (x, y) = tok.split_once(',').unwrap();
-                    Point::new(x.parse().unwrap(), y.parse().unwrap())
-                })
-                .collect();
-            let board = Board::from_points(minesweeper_solver::Dimensions::new(w, h), mines);
-            CorpusEntry {
-                board,
-                start: Point::new(sx, sy),
-            }
-        })
-        .collect()
-}
-
-fn solve_one(entry: &CorpusEntry) -> bool {
-    let mut game = Game::from_board(entry.board.clone());
-    game.expand_points([entry.start]);
-    while !game.mine_field().is_won() {
-        if game.mine_field_mut().solve_until_safe() {
-            if !game.expand_inferred_safe() {
-                return false;
-            }
-        } else {
-            game.mine_field_mut().calculate_probabilities();
-            let Some(guess) = game.mine_field_mut().best_guess() else {
-                return false;
-            };
-            if entry.board.is_mine(guess) {
-                return false;
-            }
-            game.expand_points([guess]);
-        }
-    }
-    true
-}
-
-fn run_bench(corpus_path: &Path) {
-    let entries = load_corpus(corpus_path);
-    assert!(!entries.is_empty(), "corpus is empty");
-
-    // Warmup
-    let warmup = entries.len().min(500);
-    for entry in &entries[..warmup] {
-        solve_one(entry);
-    }
-
-    // Timed batch (pure in-memory solve + reveal loop)
-    let mut wins = 0usize;
-    let mut won_ns = 0u128;
-    let t0 = Instant::now();
-    for entry in &entries {
-        let bt0 = Instant::now();
-        if solve_one(entry) {
-            won_ns += bt0.elapsed().as_nanos();
-            wins += 1;
-        }
-    }
-    let elapsed = t0.elapsed();
-    let us_per_board = elapsed.as_secs_f64() * 1e6 / entries.len() as f64;
-    let us_per_won = if wins > 0 {
-        (won_ns as f64 / 1000.0) / wins as f64
-    } else {
-        0.0
-    };
-    println!(
-        "[rust] {} boards ({} won) in {:.2?} ({:.2} us/board, {:.2} us/won)",
-        entries.len(),
-        wins,
-        elapsed,
-        us_per_board,
-        us_per_won
-    );
-}
-
 fn main() {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(String::as_str) {
@@ -206,7 +111,7 @@ fn main() {
             let out = args
                 .get(2)
                 .map(Path::new)
-                .unwrap_or_else(|| Path::new("../../corpus/expert_easy.txt"));
+                .unwrap_or_else(|| Path::new("../corpus/expert_easy.txt"));
             let count: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(1_000);
             let mode = args.get(4).map(String::as_str).unwrap_or("easy");
             generate_corpus(out, count, mode);
@@ -215,7 +120,7 @@ fn main() {
             let out = args
                 .get(2)
                 .map(Path::new)
-                .unwrap_or_else(|| Path::new("../../corpus/expert_random_zero.txt"));
+                .unwrap_or_else(|| Path::new("../corpus/expert_random_zero.txt"));
             let count: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(1_000);
             let zero_area = args.get(4).map(String::as_str) != Some("safe");
             let w: u32 = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(30);
@@ -223,17 +128,10 @@ fn main() {
             let mines: usize = args.get(7).and_then(|s| s.parse().ok()).unwrap_or(99);
             generate_random_corpus(out, count, zero_area, w, h, mines);
         }
-        Some("bench") => {
-            let corpus = args
-                .get(2)
-                .map(Path::new)
-                .unwrap_or_else(|| Path::new("../../corpus/expert_easy.txt"));
-            run_bench(corpus);
-        }
         _ => {
             eprintln!("Usage:");
-            eprintln!("  cargo run --release -- generate [out_path] [count]");
-            eprintln!("  cargo run --release -- bench [corpus_path]");
+            eprintln!("  cargo run --release -- generate [out_path] [count] [easy|hard_noguess|dense]");
+            eprintln!("  cargo run --release -- generate_random [out_path] [count] [zero|safe] [w] [h] [mines]");
             std::process::exit(1);
         }
     }

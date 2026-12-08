@@ -32,4 +32,4 @@ These data sets were all generated with [minesweeper_solver](https://github.com/
 ./run_all.sh
 ```
 
-Pass `--starwort`, `--jesper`, or `--all` to include the slower optional Rust solvers.
+Pass `--starwort`, `--jesper`, or `--all` to include the slower optional solvers.
