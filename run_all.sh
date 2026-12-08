@@ -88,6 +88,15 @@ else
     echo "Skipping Simon Tatham mines.c harness (gcc or solvers/puzzles not found)" >&2
 fi
 
+# 4. Starwort/minesweeprs (Rust)
+if [ -d "$ROOT_DIR/solvers/minesweeprs" ]; then
+    (cd "$ROOT_DIR/harnesses/starwort_minesweeprs" && cargo build --release --quiet)
+    STARWORT_RES="$("$ROOT_DIR/harnesses/starwort_minesweeprs/target/release/starwort_minesweeprs_bench" "$CORPUS" | tail -n 1)"
+    add_row "Starwort/minesweeprs" "Rust" "$STARWORT_RES"
+else
+    echo "Skipping Starwort/minesweeprs harness (solvers/minesweeprs not found)" >&2
+fi
+
 echo ""
 printf "| %-24s | %-10s | %-11s | %-10s | %-12s |\n" "Solver" "Language" "Won" "Total Time" "Avg / Board"
 printf "| %-24s | %-10s | %11s | %10s | %12s |\n" "------------------------" "----------" "-----------" "----------" "------------"

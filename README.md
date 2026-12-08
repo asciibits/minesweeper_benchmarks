@@ -9,6 +9,7 @@ Cross-language benchmark suite comparing `minesweeper_solver` against other open
 - `harnesses/minesweeper_solver/` — Native Rust corpus generator & benchmark harness.
 - `harnesses/davidnhill_minesweeper/` — Java harness for `DavidNHill/Minesweeper`.
 - `harnesses/sgtatham_mines/` — C harness for Simon Tatham's `mines.c`.
+- `harnesses/starwort_minesweeprs/` — Rust harness for `Starwort/minesweeprs`.
 
 ## Corpus Format
 
