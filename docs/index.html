@@ -83,6 +83,10 @@
     <select id="corpus-filter">
       <option value="all">All corpora</option>
     </select>
+    <label for="solver-filter">Solver:</label>
+    <select id="solver-filter">
+      <option value="all">All solvers</option>
+    </select>
   </div>
 
   <table id="bench-table">
@@ -144,6 +148,7 @@
     ];
 
     const filterEl = document.getElementById("corpus-filter");
+    const solverEl = document.getElementById("solver-filter");
     const tbody = document.querySelector("#bench-table tbody");
     const headers = document.querySelectorAll("#bench-table th");
 
@@ -153,6 +158,14 @@
       opt.value = c;
       opt.textContent = c;
       filterEl.appendChild(opt);
+    });
+
+    const solvers = [...new Set(DATA.map(d => d.solver))];
+    solvers.forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = s;
+      solverEl.appendChild(opt);
     });
 
     let sortKey = null;
@@ -166,7 +179,11 @@
 
     function render() {
       const sel = filterEl.value;
-      let rows = DATA.filter(d => sel === "all" || d.corpus === sel);
+      const selSolver = solverEl.value;
+      let rows = DATA.filter(d =>
+        (sel === "all" || d.corpus === sel) &&
+        (selSolver === "all" || d.solver === selSolver)
+      );
       if (sortKey) {
         const th = [...headers].find(h => h.dataset.key === sortKey);
         const type = th ? th.dataset.type : "str";
@@ -206,6 +223,7 @@
     });
 
     filterEl.addEventListener("change", render);
+    solverEl.addEventListener("change", render);
     render();
   </script>
 </body>
