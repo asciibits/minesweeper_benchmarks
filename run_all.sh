@@ -5,10 +5,13 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CORPUS="$ROOT_DIR/corpus/expert_easy.txt"
 SOLVERS_DIR="$ROOT_DIR/solvers"
 RUN_STARWORT="${RUN_STARWORT:-0}"
+RUN_JESPER="${RUN_JESPER:-0}"
 
 for arg in "$@"; do
     case "$arg" in
-        --all|--starwort) RUN_STARWORT=1 ;;
+        --all) RUN_STARWORT=1; RUN_JESPER=1 ;;
+        --starwort) RUN_STARWORT=1 ;;
+        --jesper) RUN_JESPER=1 ;;
     esac
 done
 
@@ -16,20 +19,24 @@ ensure_repo() {
     local dir="$1"
     local url="$2"
     if [ ! -d "$dir" ]; then
-        echo "Cloning $url into $dir..."
+        echo "Downloading $url into $dir..." >&2
         mkdir -p "$SOLVERS_DIR"
         git clone --depth 1 "$url" "$dir"
     fi
 }
 
+ensure_repo "$SOLVERS_DIR/minesweeper_solver" "https://github.com/asciibits/minesweeper_solver.git"
 ensure_repo "$SOLVERS_DIR/Minesweeper" "https://github.com/DavidNHill/Minesweeper.git"
 ensure_repo "$SOLVERS_DIR/puzzles" "https://git.tartarus.org/simon/puzzles.git"
+if [ "$RUN_JESPER" = "1" ]; then
+    ensure_repo "$SOLVERS_DIR/minesweeper-rs" "https://github.com/jesper-olsen/minesweeper-rs.git"
+fi
 if [ "$RUN_STARWORT" = "1" ]; then
     ensure_repo "$SOLVERS_DIR/minesweeprs" "https://github.com/Starwort/minesweeprs.git"
 fi
 
 if [ ! -f "$CORPUS" ]; then
-    echo "Generating corpus..."
+    echo "Generating corpus..." >&2
     (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate "$CORPUS" 5000)
 fi
 
@@ -57,7 +64,9 @@ add_row() {
 }
 
 # 1. minesweeper_solver (Rust)
+echo "Compiling minesweeper_solver (Rust)..." >&2
 (cd "$ROOT_DIR/harnesses/minesweeper_solver" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
+echo "Running minesweeper_solver (Rust)..." >&2
 RUST_OUT="$("$ROOT_DIR/harnesses/minesweeper_solver/target/release/minesweeper_bench" bench "$CORPUS")"
 add_row "minesweeper_solver" "Rust" "$RUST_OUT"
 
@@ -71,10 +80,11 @@ if command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1 && [ -d "
         "$ROOT_DIR/harnesses/davidnhill_minesweeper/src"
     )
     if [ ! -f "$JAVA_OUT/Main.class" ] || [ -n "$(find "${JAVA_SRC_DIRS[@]}" -name "*.java" -newer "$JAVA_OUT/Main.class" -print -quit)" ]; then
-        echo "Compiling DavidNHill/Minesweeper (Java)..."
+        echo "Compiling DavidNHill/Minesweeper (Java)..." >&2
         mkdir -p "$JAVA_OUT"
         javac -nowarn -d "$JAVA_OUT" $(find "${JAVA_SRC_DIRS[@]}" -name "*.java") 2> >(grep -v '^Picked up _JAVA_OPTIONS:' >&2)
     fi
+    echo "Running DavidNHill/Minesweeper (Java)..." >&2
     JAVA_RES="$(java -Xms256m -Xmx512m -XX:+UseParallelGC -cp "$JAVA_OUT" Main "$CORPUS" 2> >(grep -v '^Picked up _JAVA_OPTIONS:' >&2) | tail -n 1)"
     add_row "DavidNHill/Minesweeper" "Java" "$JAVA_RES"
 else
@@ -87,7 +97,7 @@ if command -v gcc >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/puzzles" ]; then
     C_BIN="$C_OUT/mines_bench"
     if [ ! -f "$C_BIN" ] || [ "$ROOT_DIR/harnesses/sgtatham_mines/main.c" -nt "$C_BIN" ] || \
         [ -n "$(find "$ROOT_DIR/solvers/puzzles" -maxdepth 1 \( -name "*.c" -o -name "*.h" \) -newer "$C_BIN" -print -quit)" ]; then
-        echo "Compiling Simon Tatham mines.c (C)..."
+        echo "Compiling Simon Tatham mines.c (C)..." >&2
         mkdir -p "$C_OUT"
         gcc -O3 -march=native -flto -w -I "$ROOT_DIR/solvers/puzzles" \
             "$ROOT_DIR/harnesses/sgtatham_mines/main.c" \
@@ -106,6 +116,7 @@ if command -v gcc >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/puzzles" ]; then
             "$ROOT_DIR/solvers/puzzles/nullfe.c" \
             -lm -o "$C_BIN"
     fi
+    echo "Running Simon Tatham mines.c (C)..." >&2
     C_RES="$("$C_BIN" "$CORPUS" | tail -n 1)"
     add_row "Simon Tatham mines.c" "C (-O3)" "$C_RES"
 else
@@ -115,7 +126,9 @@ fi
 # 4. Starwort/minesweeprs (Rust, optional - pass --starwort or --all to include)
 if [ "$RUN_STARWORT" = "1" ]; then
     if [ -d "$ROOT_DIR/solvers/minesweeprs" ]; then
+        echo "Compiling Starwort/minesweeprs (Rust)..." >&2
         (cd "$ROOT_DIR/harnesses/starwort_minesweeprs" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
+        echo "Running Starwort/minesweeprs (Rust)..." >&2
         STARWORT_RES="$("$ROOT_DIR/harnesses/starwort_minesweeprs/target/release/starwort_minesweeprs_bench" "$CORPUS" | tail -n 1)"
         add_row "Starwort/minesweeprs" "Rust" "$STARWORT_RES"
     else
@@ -123,6 +136,37 @@ if [ "$RUN_STARWORT" = "1" ]; then
     fi
 else
     echo "Skipping Starwort/minesweeprs (pass --starwort or --all to include)" >&2
+fi
+
+# 5. jesper-olsen/minesweeper-rs (Rust, optional - pass --jesper or --all to include)
+if [ "$RUN_JESPER" = "1" ]; then
+    if [ -d "$ROOT_DIR/solvers/minesweeper-rs" ]; then
+        echo "Compiling jesper-olsen/minesweeper-rs (Rust)..." >&2
+        (cd "$ROOT_DIR/harnesses/minesweeper_rs" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
+        echo "Running jesper-olsen/minesweeper-rs (Rust)..." >&2
+        RS_RES="$("$ROOT_DIR/harnesses/minesweeper_rs/target/release/minesweeper_rs_bench" "$CORPUS" | tail -n 1)"
+        add_row "jesper-olsen/minesweeper" "Rust" "$RS_RES"
+    else
+        echo "Skipping jesper-olsen/minesweeper-rs harness (solvers/minesweeper-rs not found)" >&2
+    fi
+else
+    echo "Skipping jesper-olsen/minesweeper-rs (pass --jesper or --all to include)" >&2
+fi
+
+# 6. Minimal C++20 deterministic baseline
+if command -v g++ >/dev/null 2>&1; then
+    CPP_OUT="$ROOT_DIR/harnesses/cpp_deterministic/build"
+    CPP_BIN="$CPP_OUT/cpp_bench"
+    if [ ! -f "$CPP_BIN" ] || [ "$ROOT_DIR/harnesses/cpp_deterministic/main.cpp" -nt "$CPP_BIN" ]; then
+        echo "Compiling cpp_deterministic (C++20)..." >&2
+        mkdir -p "$CPP_OUT"
+        g++ -O3 -std=c++20 -march=native -flto "$ROOT_DIR/harnesses/cpp_deterministic/main.cpp" -o "$CPP_BIN"
+    fi
+    echo "Running cpp_deterministic (C++20)..." >&2
+    CPP_RES="$("$CPP_BIN" "$CORPUS" | tail -n 1)"
+    add_row "cpp_deterministic" "C++20" "$CPP_RES"
+else
+    echo "Skipping cpp_deterministic harness (g++ not found)" >&2
 fi
 
 echo ""
