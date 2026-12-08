@@ -54,12 +54,9 @@ fn load_corpus(path: &Path) -> Vec<CorpusEntry> {
                 }
             }
 
-            let mut board_text = String::with_capacity(w * h * 2 + h);
+            let mut board_text = String::with_capacity(w * h + h);
             for y in 0..h {
                 for x in 0..w {
-                    if x > 0 {
-                        board_text.push(' ');
-                    }
                     if grid[y][x] == -1 {
                         board_text.push('*');
                     } else if grid[y][x] == 0 {
