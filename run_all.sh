@@ -29,6 +29,9 @@ ensure_repo() {
         echo "Downloading $url into $dir..." >&2
         mkdir -p "$SOLVERS_DIR"
         git clone --depth 1 "$url" "$dir"
+    else
+        echo "Updating $dir..." >&2
+        git -C "$dir" pull --ff-only --quiet
     fi
 }
 

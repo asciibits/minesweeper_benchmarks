@@ -149,7 +149,7 @@ fn solve_one(entry: &CorpusEntry) -> bool {
             }
         } else {
             game.mine_field_mut().calculate_probabilities();
-            let Some(guess) = game.mine_field().best_guess() else {
+            let Some(guess) = game.mine_field_mut().best_guess() else {
                 return false;
             };
             if entry.board.is_mine(guess) {
