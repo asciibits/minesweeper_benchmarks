@@ -127,7 +127,7 @@ for entry in "${CORPUSES[@]}"; do
     cpath="${entry#*:}"
     echo "Running minesweeper_solver (Rust) [$cname]..." >&2
     RUST_OUT="$("$ROOT_DIR/harnesses/minesweeper_solver/target/release/minesweeper_bench" bench "$cpath")"
-    add_row "$cname" "minesweeper_solver" "Rust" "$RUST_OUT"
+    add_row "$cname" "asciibits/minesweeper_solver" "Rust" "$RUST_OUT"
 done
 
 # 2. DavidNHill/Minesweeper (Java)
@@ -243,14 +243,14 @@ if command -v g++ >/dev/null 2>&1; then
         cpath="${entry#*:}"
         echo "Running cpp_deterministic (C++20) [$cname]..." >&2
         CPP_RES="$("$CPP_BIN" "$cpath" | tail -n 1)"
-        add_row "$cname" "cpp_deterministic" "C++20" "$CPP_RES"
+        add_row "$cname" "Tiny AI deterministic" "C++20" "$CPP_RES"
     done
 else
     echo "Skipping cpp_deterministic harness (g++ not found)" >&2
 fi
 
 echo ""
-printf "| %-16s | %-24s | %-11s | %-6s | %-10s | %-12s | %-12s |\n" "Corpus" "Solver" "Won" "Win %" "Total Time" "Avg / Board" "Avg / Won"
+printf "| %-16s | %-24s | %-11s | %-6s | %-10s | %-12s | %-12s |\n" "Dataset" "Solver" "Won" "Win %" "Total Time" "Avg / Board" "Avg / Won"
 printf "| %-16s | %-24s | %11s | %6s | %10s | %12s | %12s |\n" "----------------" "------------------------" "-----------" "------" "----------" "------------" "------------"
 for entry in "${CORPUSES[@]}"; do
     cname="${entry%%:*}"
