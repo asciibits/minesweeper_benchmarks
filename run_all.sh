@@ -11,15 +11,93 @@ CORPUS_INTERMED="$ROOT_DIR/corpus/intermediate.txt"
 CORPUS_LARGE="$ROOT_DIR/corpus/large_50x50.txt"
 CORPUS_DENSE="$ROOT_DIR/corpus/expert_dense_125.txt"
 SOLVERS_DIR="$ROOT_DIR/solvers"
+RUN_ASCIIBITS="${RUN_ASCIIBITS:-1}"
+RUN_DAVIDNHILL="${RUN_DAVIDNHILL:-1}"
+RUN_TATHAM="${RUN_TATHAM:-1}"
 RUN_STARWORT="${RUN_STARWORT:-0}"
 RUN_JESPER="${RUN_JESPER:-0}"
+RUN_TINYAI="${RUN_TINYAI:-1}"
+UPDATE_JSON=0
 
-for arg in "$@"; do
-    case "$arg" in
-        --all) RUN_STARWORT=1; RUN_JESPER=1 ;;
-        --starwort) RUN_STARWORT=1 ;;
-        --jesper) RUN_JESPER=1 ;;
+set_all_solvers() {
+    local v="$1"
+    RUN_ASCIIBITS="$v"
+    RUN_DAVIDNHILL="$v"
+    RUN_TATHAM="$v"
+    RUN_STARWORT="$v"
+    RUN_JESPER="$v"
+    RUN_TINYAI="$v"
+}
+
+enable_solver() {
+    case "$1" in
+        asciibits) RUN_ASCIIBITS=1 ;;
+        davidnhill) RUN_DAVIDNHILL=1 ;;
+        tatham) RUN_TATHAM=1 ;;
+        starwort) RUN_STARWORT=1 ;;
+        jesper) RUN_JESPER=1 ;;
+        tinyai) RUN_TINYAI=1 ;;
+        *) echo "Unknown solver: $1" >&2; exit 1 ;;
     esac
+}
+
+usage() {
+    cat <<'EOF'
+Usage: ./run_all.sh [OPTIONS]
+
+Solver selection (default: asciibits, davidnhill, tatham, tinyai):
+  --all                 Enable all solvers (including starwort and jesper)
+  --none                Disable all solvers (useful before --<solver>)
+  --only <solver>       Run only the specified solver
+  --only=<solver>       Same as --only <solver>
+  --<solver>            Enable a solver
+  --no-<solver>         Disable a solver
+
+Available <solver> names:
+  asciibits             asciibits/minesweeper_solver (Rust)
+  davidnhill            DavidNHill/Minesweeper (Java)
+  tatham                Simon Tatham mines.c (C)
+  starwort              Starwort/minesweeprs (Rust, slow)
+  jesper                jesper-olsen/minesweeper (Rust, slow)
+  tinyai                Tiny AI deterministic (C++20)
+
+Other options:
+  --update-json         Update docs/data.json with this run's results (preserving others)
+  -h, --help            Show this help message and exit
+EOF
+}
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -h|--help) usage; exit 0 ;;
+        --all) set_all_solvers 1 ;;
+        --none) set_all_solvers 0 ;;
+        --only)
+            shift
+            [ $# -gt 0 ] || { echo "--only requires a solver name" >&2; exit 1; }
+            set_all_solvers 0
+            enable_solver "$1"
+            ;;
+        --only=*)
+            set_all_solvers 0
+            enable_solver "${1#--only=}"
+            ;;
+        --asciibits) RUN_ASCIIBITS=1 ;;
+        --no-asciibits) RUN_ASCIIBITS=0 ;;
+        --davidnhill) RUN_DAVIDNHILL=1 ;;
+        --no-davidnhill) RUN_DAVIDNHILL=0 ;;
+        --tatham) RUN_TATHAM=1 ;;
+        --no-tatham) RUN_TATHAM=0 ;;
+        --starwort) RUN_STARWORT=1 ;;
+        --no-starwort) RUN_STARWORT=0 ;;
+        --jesper) RUN_JESPER=1 ;;
+        --no-jesper) RUN_JESPER=0 ;;
+        --tinyai) RUN_TINYAI=1 ;;
+        --no-tinyai) RUN_TINYAI=0 ;;
+        --update-json) UPDATE_JSON=1 ;;
+        *) echo "Unknown option: $1" >&2; exit 1 ;;
+    esac
+    shift
 done
 
 ensure_repo() {
@@ -36,8 +114,12 @@ ensure_repo() {
 }
 
 ensure_repo "$SOLVERS_DIR/minesweeper_solver" "https://github.com/asciibits/minesweeper_solver.git"
-ensure_repo "$SOLVERS_DIR/Minesweeper" "https://github.com/DavidNHill/Minesweeper.git"
-ensure_repo "$SOLVERS_DIR/puzzles" "https://git.tartarus.org/simon/puzzles.git"
+if [ "$RUN_DAVIDNHILL" = "1" ]; then
+    ensure_repo "$SOLVERS_DIR/Minesweeper" "https://github.com/DavidNHill/Minesweeper.git"
+fi
+if [ "$RUN_TATHAM" = "1" ]; then
+    ensure_repo "$SOLVERS_DIR/puzzles" "https://git.tartarus.org/simon/puzzles.git"
+fi
 if [ "$RUN_JESPER" = "1" ]; then
     ensure_repo "$SOLVERS_DIR/minesweeper-rs" "https://github.com/jesper-olsen/minesweeper-rs.git"
 fi
@@ -90,6 +172,7 @@ CORPUSES=(
 )
 
 ROWS=()
+JSON_ROWS=()
 
 add_row() {
     local corpus_name="$1"
@@ -120,21 +203,30 @@ add_row() {
     fi
 
     ROWS+=("$(printf "| %-16s | %-24s | %11s | %6s | %10s | %12s | %12s |" "$corpus_name" "$solver" "$won / $boards" "$win_pct" "$total" "$avg" "$avg_won")")
+    local avg_num="${avg% us}"
+    local avg_won_num="${avg_won% us}"
+    [ "$avg_num" = "?" ] && avg_num="0"
+    [ "$avg_won_num" = "?" ] && avg_won_num="0"
+    local win_num="${win_pct%\%}"
+    [ "$win_num" = "?" ] && win_num="0"
+    JSON_ROWS+=("{\"corpus\":\"$corpus_name\",\"solver\":\"$solver\",\"won\":$won,\"boards\":$boards,\"winPct\":$win_num,\"total\":\"$total\",\"avgBoard\":$avg_num,\"avgWon\":$avg_won_num}")
 }
 
 # 1. minesweeper_solver (Rust)
-echo "Compiling minesweeper_solver (Rust)..." >&2
-(cd "$ROOT_DIR/harnesses/minesweeper_solver" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
-for entry in "${CORPUSES[@]}"; do
-    cname="${entry%%:*}"
-    cpath="${entry#*:}"
-    echo "Running minesweeper_solver (Rust) [$cname]..." >&2
-    RUST_OUT="$("$ROOT_DIR/harnesses/minesweeper_solver/target/release/minesweeper_bench" bench "$cpath")"
-    add_row "$cname" "asciibits/minesweeper_solver" "Rust" "$RUST_OUT"
-done
+if [ "$RUN_ASCIIBITS" = "1" ]; then
+    echo "Compiling minesweeper_solver (Rust)..." >&2
+    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
+    for entry in "${CORPUSES[@]}"; do
+        cname="${entry%%:*}"
+        cpath="${entry#*:}"
+        echo "Running minesweeper_solver (Rust) [$cname]..." >&2
+        RUST_OUT="$("$ROOT_DIR/harnesses/minesweeper_solver/target/release/minesweeper_bench" bench "$cpath")"
+        add_row "$cname" "asciibits/minesweeper_solver" "Rust" "$RUST_OUT"
+    done
+fi
 
 # 2. DavidNHill/Minesweeper (Java)
-if command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/Minesweeper" ]; then
+if [ "$RUN_DAVIDNHILL" = "1" ] && command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/Minesweeper" ]; then
     JAVA_OUT="$ROOT_DIR/harnesses/davidnhill_minesweeper/out"
     JAVA_SRC_DIRS=(
         "$ROOT_DIR/solvers/Minesweeper/Asynchronous/src"
@@ -159,7 +251,7 @@ else
 fi
 
 # 3. Simon Tatham mines.c (C)
-if command -v gcc >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/puzzles" ]; then
+if [ "$RUN_TATHAM" = "1" ] && command -v gcc >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/puzzles" ]; then
     C_OUT="$ROOT_DIR/harnesses/sgtatham_mines/build"
     C_BIN="$C_OUT/mines_bench"
     if [ ! -f "$C_BIN" ] || [ "$ROOT_DIR/harnesses/sgtatham_mines/main.c" -nt "$C_BIN" ] || \
@@ -233,7 +325,7 @@ else
 fi
 
 # 6. Minimal C++20 deterministic baseline
-if command -v g++ >/dev/null 2>&1; then
+if [ "$RUN_TINYAI" = "1" ] && command -v g++ >/dev/null 2>&1; then
     CPP_OUT="$ROOT_DIR/harnesses/cpp_deterministic/build"
     CPP_BIN="$CPP_OUT/cpp_bench"
     if [ ! -f "$CPP_BIN" ] || [ "$ROOT_DIR/harnesses/cpp_deterministic/main.cpp" -nt "$CPP_BIN" ]; then
@@ -263,3 +355,55 @@ for entry in "${CORPUSES[@]}"; do
         fi
     done
 done
+
+if [ "$UPDATE_JSON" = "1" ] && [ ${#JSON_ROWS[@]} -gt 0 ]; then
+    DATA_JSON="$ROOT_DIR/docs/data.json"
+    NEW_JSON="$(printf '%s\n' "${JSON_ROWS[@]}")"
+    python3 - "$DATA_JSON" "$NEW_JSON" <<'PYEOF'
+import json, os, platform, sys
+
+path = sys.argv[1]
+new_lines = [line for line in sys.argv[2].splitlines() if line.strip()]
+new_rows = [json.loads(line) for line in new_lines]
+
+cpu = platform.processor() or "unknown"
+try:
+    with open("/proc/cpuinfo", "r", encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("model name"):
+                cpu = line.split(":", 1)[1].strip()
+                break
+except OSError:
+    pass
+
+os_name = platform.system()
+try:
+    with open("/etc/os-release", "r", encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("PRETTY_NAME="):
+                os_name = line.split("=", 1)[1].strip().strip('"')
+                break
+except OSError:
+    pass
+
+with open(path, "r", encoding="utf-8") as f:
+    doc = json.load(f)
+
+doc["system"] = {
+    "cpu": cpu,
+    "cores": os.cpu_count() or 0,
+    "os": os_name,
+    "kernel": f"{platform.system()} {platform.release()} {platform.machine()}",
+}
+
+existing = doc.get("results", [])
+updated_keys = {(r["corpus"], r["solver"]) for r in new_rows}
+merged = [r for r in existing if (r["corpus"], r["solver"]) not in updated_keys] + new_rows
+doc["results"] = merged
+
+with open(path, "w", encoding="utf-8") as f:
+    json.dump(doc, f, indent=2)
+    f.write("\n")
+PYEOF
+    echo "Updated $DATA_JSON" >&2
+fi

@@ -1,4 +1,10 @@
 {
+  "system": {
+    "cpu": "Intel(R) Core(TM) Ultra 5 335",
+    "cores": 8,
+    "os": "CachyOS",
+    "kernel": "Linux 7.3.8-1-cachyos x86_64"
+  },
   "descriptions": {
     "expert_easy": "expert_easy (30×16×99, 1,000 boards) — Hunted with HuntCriteria::easy(); 100% deterministically solvable without guessing.",
     "expert_hard_ng": "expert_hard_ng (30×16×99, 200 boards) — Hunted with HuntCriteria::no_guess().with_difficulty_score(8.0..); 100% solvable without guessing, requiring deeper multi-cell / coupled-component logic.",

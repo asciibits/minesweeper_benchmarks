@@ -110,6 +110,7 @@
 <body>
   <h1>Minesweeper Solver Benchmarks</h1>
   <p class="subtitle">Click any column header to sort. Filter by dataset or solver below.</p>
+  <p id="system-info" class="subtitle"></p>
 
   <div class="controls">
     <label for="corpus-filter">Dataset:</label>
@@ -146,6 +147,7 @@
     const filterEl = document.getElementById("corpus-filter");
     const solverEl = document.getElementById("solver-filter");
     const descEl = document.getElementById("dataset-desc");
+    const sysEl = document.getElementById("system-info");
     const tbody = document.querySelector("#bench-table tbody");
     const headers = document.querySelectorAll("#bench-table th");
 
@@ -154,6 +156,10 @@
       .then(data => {
         DATASET_DESCRIPTIONS = data.descriptions || {};
         DATA = data.results || [];
+        if (data.system) {
+          const s = data.system;
+          sysEl.textContent = `System: ${s.cpu} (${s.cores} cores) · ${s.os} · ${s.kernel}`;
+        }
         const corpora = [...new Set(DATA.map(d => d.corpus))];
         corpora.forEach(c => {
           const opt = document.createElement("option");
