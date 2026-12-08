@@ -185,6 +185,7 @@ int main(int argc, char **argv) {
 
     /* Timed batch */
     size_t won = 0;
+    double won_sec = 0.0;
     double t0 = now_sec();
     for (size_t i = 0; i < count; i++) {
         CorpusEntry *e = &entries[i];
@@ -198,20 +199,23 @@ int main(int argc, char **argv) {
         }
         memset(solvegrid, -2, (size_t)gi.ntiles);
         solvegrid[e->start_tile] = corpus_open(e, e->start_tile);
+        double bt0 = now_sec();
         int ret = minesolve(&gi, e->w, e->h, e->n_mines, solvegrid, corpus_open, NULL, e, NULL);
         if (ret == 0) {
+            won_sec += now_sec() - bt0;
             won++;
         }
     }
     double elapsed = now_sec() - t0;
     double us_per_board = (elapsed * 1e6) / (double)count;
+    double us_per_won = won > 0 ? (won_sec * 1e6) / (double)won : 0.0;
 
     if (elapsed < 1.0) {
-        printf("[c-mines] %zu boards (%zu won) in %.2fms (%.2f us/board)\n",
-               count, won, elapsed * 1e3, us_per_board);
+        printf("[c-mines] %zu boards (%zu won) in %.2fms (%.2f us/board, %.2f us/won)\n",
+               count, won, elapsed * 1e3, us_per_board, us_per_won);
     } else {
-        printf("[c-mines] %zu boards (%zu won) in %.2fs (%.2f us/board)\n",
-               count, won, elapsed, us_per_board);
+        printf("[c-mines] %zu boards (%zu won) in %.2fs (%.2f us/board, %.2f us/won)\n",
+               count, won, elapsed, us_per_board, us_per_won);
     }
 
     free(solvegrid);

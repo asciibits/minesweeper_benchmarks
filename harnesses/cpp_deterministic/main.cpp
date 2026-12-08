@@ -56,10 +56,10 @@ static bool solve_board(const Board& b) {
     const int n = b.w * b.h;
     const int target_safe = n - b.mines;
     // state: 0 = covered, 1 = revealed, 2 = flagged
-    uint8_t state[512];
+    uint8_t state[4096];
     std::fill_n(state, n, 0);
 
-    int queue[512];
+    int queue[4096];
     int qh = 0, qt = 0;
     int revealed_count = 0;
 
@@ -141,7 +141,7 @@ static bool solve_board(const Board& b) {
             int cnt;
             int cells[8];
         };
-        Constraint cs[512];
+        Constraint cs[4096];
         int cs_cnt = 0;
         for (int idx = 0; idx < n; ++idx) {
             if (state[idx] != 1 || b.adj[idx] == 0) continue;
@@ -238,15 +238,21 @@ int main(int argc, char** argv) {
     }
 
     int wins = 0;
+    double won_ns = 0.0;
     auto t0 = std::chrono::steady_clock::now();
     for (const auto& b : boards) {
-        if (solve_board(b)) ++wins;
+        auto bt0 = std::chrono::steady_clock::now();
+        if (solve_board(b)) {
+            won_ns += std::chrono::duration<double, std::nano>(std::chrono::steady_clock::now() - bt0).count();
+            ++wins;
+        }
     }
     auto t1 = std::chrono::steady_clock::now();
     double secs = std::chrono::duration<double>(t1 - t0).count();
     double us = secs * 1e6 / static_cast<double>(boards.size());
+    double us_won = wins > 0 ? (won_ns / 1000.0) / static_cast<double>(wins) : 0.0;
 
-    std::printf("[cpp_deterministic] %zu boards (%d won) in %.2fms (%.2f us/board)\n",
-                boards.size(), wins, secs * 1000.0, us);
+    std::printf("[cpp_deterministic] %zu boards (%d won) in %.2fms (%.2f us/board, %.2f us/won)\n",
+                boards.size(), wins, secs * 1000.0, us, us_won);
     return 0;
 }

@@ -109,9 +109,12 @@ public class Main {
 
         // Timed batch
         int wins = 0;
+        long wonNs = 0;
         long t0 = System.nanoTime();
         for (CorpusEntry entry : entries) {
+            long bt0 = System.nanoTime();
             if (solveBoard(entry, solverSettings, bc)) {
+                wonNs += System.nanoTime() - bt0;
                 wins++;
             }
         }
@@ -119,12 +122,14 @@ public class Main {
 
         double elapsedSec = elapsedNs / 1e9;
         double usPerBoard = (elapsedNs / 1e3) / entries.size();
+        double usPerWon = wins > 0 ? (wonNs / 1e3) / wins : 0.0;
         System.out.printf(
-            "[java] %d boards (%d won) in %.2fs (%.2f us/board)%n",
+            "[java] %d boards (%d won) in %.2fs (%.2f us/board, %.2f us/won)%n",
             entries.size(),
             wins,
             elapsedSec,
-            usPerBoard
+            usPerBoard,
+            usPerWon
         );
     }
 }

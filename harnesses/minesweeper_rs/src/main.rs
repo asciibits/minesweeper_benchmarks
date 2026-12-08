@@ -138,19 +138,28 @@ fn main() {
     }
 
     let mut wins = 0usize;
+    let mut won_ns = 0u128;
     let t0 = Instant::now();
     for entry in &entries {
+        let bt0 = Instant::now();
         if solve_board(entry) {
+            won_ns += bt0.elapsed().as_nanos();
             wins += 1;
         }
     }
     let elapsed = t0.elapsed();
     let us_per_board = elapsed.as_secs_f64() * 1e6 / entries.len() as f64;
+    let us_per_won = if wins > 0 {
+        (won_ns as f64 / 1000.0) / wins as f64
+    } else {
+        0.0
+    };
     println!(
-        "[minesweeper-rs] {} boards ({} won) in {:.2?} ({:.2} us/board)",
+        "[minesweeper-rs] {} boards ({} won) in {:.2?} ({:.2} us/board, {:.2} us/won)",
         entries.len(),
         wins,
         elapsed,
-        us_per_board
+        us_per_board,
+        us_per_won
     );
 }

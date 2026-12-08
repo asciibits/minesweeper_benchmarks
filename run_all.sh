@@ -2,7 +2,14 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CORPUS="$ROOT_DIR/corpus/expert_easy.txt"
+CORPUS_EASY="$ROOT_DIR/corpus/expert_easy.txt"
+CORPUS_HARD_NG="$ROOT_DIR/corpus/expert_hard_noguess.txt"
+CORPUS_RAND_ZERO="$ROOT_DIR/corpus/expert_random_zero.txt"
+CORPUS_RAND_SAFE="$ROOT_DIR/corpus/expert_random_safe.txt"
+CORPUS_BEGINNER="$ROOT_DIR/corpus/beginner.txt"
+CORPUS_INTERMED="$ROOT_DIR/corpus/intermediate.txt"
+CORPUS_LARGE="$ROOT_DIR/corpus/large_50x50.txt"
+CORPUS_DENSE="$ROOT_DIR/corpus/expert_dense_125.txt"
 SOLVERS_DIR="$ROOT_DIR/solvers"
 RUN_STARWORT="${RUN_STARWORT:-0}"
 RUN_JESPER="${RUN_JESPER:-0}"
@@ -35,40 +42,93 @@ if [ "$RUN_STARWORT" = "1" ]; then
     ensure_repo "$SOLVERS_DIR/minesweeprs" "https://github.com/Starwort/minesweeprs.git"
 fi
 
-if [ ! -f "$CORPUS" ]; then
-    echo "Generating corpus..." >&2
-    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate "$CORPUS" 5000)
+if [ ! -f "$CORPUS_EASY" ]; then
+    echo "Generating corpus (expert_easy, 1000)..." >&2
+    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate "$CORPUS_EASY" 1000 easy)
 fi
+if [ ! -f "$CORPUS_HARD_NG" ]; then
+    echo "Generating corpus (expert_hard_noguess, 200)..." >&2
+    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate "$CORPUS_HARD_NG" 200 hard_noguess)
+fi
+if [ ! -f "$CORPUS_RAND_ZERO" ]; then
+    echo "Generating corpus (expert_random_zero, 1000)..." >&2
+    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_RAND_ZERO" 1000 zero 30 16 99)
+fi
+if [ ! -f "$CORPUS_RAND_SAFE" ]; then
+    echo "Generating corpus (expert_random_safe, 1000)..." >&2
+    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_RAND_SAFE" 1000 safe 30 16 99)
+fi
+if [ ! -f "$CORPUS_BEGINNER" ]; then
+    echo "Generating corpus (beginner, 1000)..." >&2
+    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_BEGINNER" 1000 zero 9 9 10)
+fi
+if [ ! -f "$CORPUS_INTERMED" ]; then
+    echo "Generating corpus (intermediate, 1000)..." >&2
+    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_INTERMED" 1000 zero 16 16 40)
+fi
+if [ ! -f "$CORPUS_LARGE" ]; then
+    echo "Generating corpus (large_50x50, 200)..." >&2
+    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate_random "$CORPUS_LARGE" 200 zero 50 50 500)
+fi
+if [ ! -f "$CORPUS_DENSE" ]; then
+    echo "Generating corpus (expert_dense_125, 200)..." >&2
+    (cd "$ROOT_DIR/harnesses/minesweeper_solver" && cargo run --release -- generate "$CORPUS_DENSE" 200 dense)
+fi
+
+CORPUSES=(
+    "expert_easy:$CORPUS_EASY"
+    "expert_hard_ng:$CORPUS_HARD_NG"
+    "expert_rand_zero:$CORPUS_RAND_ZERO"
+    "expert_rand_safe:$CORPUS_RAND_SAFE"
+    "beginner:$CORPUS_BEGINNER"
+    "intermed:$CORPUS_INTERMED"
+    "large_50:$CORPUS_LARGE"
+    "expert_dense:$CORPUS_DENSE"
+)
 
 ROWS=()
 
 add_row() {
-    local solver="$1"
-    local lang="$2"
-    local line="$3"
+    local corpus_name="$1"
+    local solver="$2"
+    local lang="$3"
+    local line="$4"
 
-    local boards="?" won="?" total="?" avg="?"
-    if [[ "$line" =~ ([0-9]+)\ boards\ \(([0-9]+)\ won\)\ in\ ([^[:space:]]+)\ \(([^[:space:]]+)\ us/board\) ]]; then
+    local boards="?" won="?" total="?" avg="?" avg_won="?" win_pct="?"
+    if [[ "$line" =~ ([0-9]+)\ boards\ \(([0-9]+)\ won\)\ in\ ([^[:space:]]+)\ \(([^[:space:]]+)\ us/board,\ ([^[:space:]]+)\ us/won\) ]]; then
         boards="${BASH_REMATCH[1]}"
         won="${BASH_REMATCH[2]}"
         total="${BASH_REMATCH[3]}"
         avg="${BASH_REMATCH[4]} us"
+        avg_won="${BASH_REMATCH[5]} us"
+        win_pct="$(awk "BEGIN { printf \"%.1f%%\", ($won * 100.0) / $boards }")"
+    elif [[ "$line" =~ ([0-9]+)\ boards\ \(([0-9]+)\ won\)\ in\ ([^[:space:]]+)\ \(([^[:space:]]+)\ us/board\) ]]; then
+        boards="${BASH_REMATCH[1]}"
+        won="${BASH_REMATCH[2]}"
+        total="${BASH_REMATCH[3]}"
+        avg="${BASH_REMATCH[4]} us"
+        win_pct="$(awk "BEGIN { printf \"%.1f%%\", ($won * 100.0) / $boards }")"
     elif [[ "$line" =~ ([0-9]+)\ boards\ in\ ([^[:space:]]+)\ \(([^[:space:]]+)\ us/board\) ]]; then
         boards="${BASH_REMATCH[1]}"
         won="$boards"
         total="${BASH_REMATCH[2]}"
         avg="${BASH_REMATCH[3]} us"
+        win_pct="100.0%"
     fi
 
-    ROWS+=("$(printf "| %-24s | %-10s | %11s | %10s | %12s |" "$solver" "$lang" "$won / $boards" "$total" "$avg")")
+    ROWS+=("$(printf "| %-16s | %-24s | %11s | %6s | %10s | %12s | %12s |" "$corpus_name" "$solver" "$won / $boards" "$win_pct" "$total" "$avg" "$avg_won")")
 }
 
 # 1. minesweeper_solver (Rust)
 echo "Compiling minesweeper_solver (Rust)..." >&2
 (cd "$ROOT_DIR/harnesses/minesweeper_solver" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
-echo "Running minesweeper_solver (Rust)..." >&2
-RUST_OUT="$("$ROOT_DIR/harnesses/minesweeper_solver/target/release/minesweeper_bench" bench "$CORPUS")"
-add_row "minesweeper_solver" "Rust" "$RUST_OUT"
+for entry in "${CORPUSES[@]}"; do
+    cname="${entry%%:*}"
+    cpath="${entry#*:}"
+    echo "Running minesweeper_solver (Rust) [$cname]..." >&2
+    RUST_OUT="$("$ROOT_DIR/harnesses/minesweeper_solver/target/release/minesweeper_bench" bench "$cpath")"
+    add_row "$cname" "minesweeper_solver" "Rust" "$RUST_OUT"
+done
 
 # 2. DavidNHill/Minesweeper (Java)
 if command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/Minesweeper" ]; then
@@ -84,9 +144,13 @@ if command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1 && [ -d "
         mkdir -p "$JAVA_OUT"
         javac -nowarn -d "$JAVA_OUT" $(find "${JAVA_SRC_DIRS[@]}" -name "*.java") 2> >(grep -v '^Picked up _JAVA_OPTIONS:' >&2)
     fi
-    echo "Running DavidNHill/Minesweeper (Java)..." >&2
-    JAVA_RES="$(java -Xms256m -Xmx512m -XX:+UseParallelGC -cp "$JAVA_OUT" Main "$CORPUS" 2> >(grep -v '^Picked up _JAVA_OPTIONS:' >&2) | tail -n 1)"
-    add_row "DavidNHill/Minesweeper" "Java" "$JAVA_RES"
+    for entry in "${CORPUSES[@]}"; do
+        cname="${entry%%:*}"
+        cpath="${entry#*:}"
+        echo "Running DavidNHill/Minesweeper (Java) [$cname]..." >&2
+        JAVA_RES="$(java -Xms256m -Xmx512m -XX:+UseParallelGC -cp "$JAVA_OUT" Main "$cpath" 2> >(grep -v '^Picked up _JAVA_OPTIONS:' >&2) | tail -n 1)"
+        add_row "$cname" "DavidNHill/Minesweeper" "Java" "$JAVA_RES"
+    done
 else
     echo "Skipping DavidNHill/Minesweeper harness (javac/java or solvers/Minesweeper not found)" >&2
 fi
@@ -116,9 +180,13 @@ if command -v gcc >/dev/null 2>&1 && [ -d "$ROOT_DIR/solvers/puzzles" ]; then
             "$ROOT_DIR/solvers/puzzles/nullfe.c" \
             -lm -o "$C_BIN"
     fi
-    echo "Running Simon Tatham mines.c (C)..." >&2
-    C_RES="$("$C_BIN" "$CORPUS" | tail -n 1)"
-    add_row "Simon Tatham mines.c" "C (-O3)" "$C_RES"
+    for entry in "${CORPUSES[@]}"; do
+        cname="${entry%%:*}"
+        cpath="${entry#*:}"
+        echo "Running Simon Tatham mines.c (C) [$cname]..." >&2
+        C_RES="$("$C_BIN" "$cpath" | tail -n 1)"
+        add_row "$cname" "Simon Tatham mines.c" "C" "$C_RES"
+    done
 else
     echo "Skipping Simon Tatham mines.c harness (gcc or solvers/puzzles not found)" >&2
 fi
@@ -128,9 +196,13 @@ if [ "$RUN_STARWORT" = "1" ]; then
     if [ -d "$ROOT_DIR/solvers/minesweeprs" ]; then
         echo "Compiling Starwort/minesweeprs (Rust)..." >&2
         (cd "$ROOT_DIR/harnesses/starwort_minesweeprs" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
-        echo "Running Starwort/minesweeprs (Rust)..." >&2
-        STARWORT_RES="$("$ROOT_DIR/harnesses/starwort_minesweeprs/target/release/starwort_minesweeprs_bench" "$CORPUS" | tail -n 1)"
-        add_row "Starwort/minesweeprs" "Rust" "$STARWORT_RES"
+        for entry in "${CORPUSES[@]}"; do
+            cname="${entry%%:*}"
+            cpath="${entry#*:}"
+            echo "Running Starwort/minesweeprs (Rust) [$cname]..." >&2
+            STARWORT_RES="$("$ROOT_DIR/harnesses/starwort_minesweeprs/target/release/starwort_minesweeprs_bench" "$cpath" | tail -n 1)"
+            add_row "$cname" "Starwort/minesweeprs" "Rust" "$STARWORT_RES"
+        done
     else
         echo "Skipping Starwort/minesweeprs harness (solvers/minesweeprs not found)" >&2
     fi
@@ -143,9 +215,13 @@ if [ "$RUN_JESPER" = "1" ]; then
     if [ -d "$ROOT_DIR/solvers/minesweeper-rs" ]; then
         echo "Compiling jesper-olsen/minesweeper-rs (Rust)..." >&2
         (cd "$ROOT_DIR/harnesses/minesweeper_rs" && RUSTFLAGS="-C target-cpu=native" CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --quiet)
-        echo "Running jesper-olsen/minesweeper-rs (Rust)..." >&2
-        RS_RES="$("$ROOT_DIR/harnesses/minesweeper_rs/target/release/minesweeper_rs_bench" "$CORPUS" | tail -n 1)"
-        add_row "jesper-olsen/minesweeper" "Rust" "$RS_RES"
+        for entry in "${CORPUSES[@]}"; do
+            cname="${entry%%:*}"
+            cpath="${entry#*:}"
+            echo "Running jesper-olsen/minesweeper-rs (Rust) [$cname]..." >&2
+            RS_RES="$("$ROOT_DIR/harnesses/minesweeper_rs/target/release/minesweeper_rs_bench" "$cpath" | tail -n 1)"
+            add_row "$cname" "jesper-olsen/minesweeper" "Rust" "$RS_RES"
+        done
     else
         echo "Skipping jesper-olsen/minesweeper-rs harness (solvers/minesweeper-rs not found)" >&2
     fi
@@ -162,16 +238,25 @@ if command -v g++ >/dev/null 2>&1; then
         mkdir -p "$CPP_OUT"
         g++ -O3 -std=c++20 -march=native -flto "$ROOT_DIR/harnesses/cpp_deterministic/main.cpp" -o "$CPP_BIN"
     fi
-    echo "Running cpp_deterministic (C++20)..." >&2
-    CPP_RES="$("$CPP_BIN" "$CORPUS" | tail -n 1)"
-    add_row "cpp_deterministic" "C++20" "$CPP_RES"
+    for entry in "${CORPUSES[@]}"; do
+        cname="${entry%%:*}"
+        cpath="${entry#*:}"
+        echo "Running cpp_deterministic (C++20) [$cname]..." >&2
+        CPP_RES="$("$CPP_BIN" "$cpath" | tail -n 1)"
+        add_row "$cname" "cpp_deterministic" "C++20" "$CPP_RES"
+    done
 else
     echo "Skipping cpp_deterministic harness (g++ not found)" >&2
 fi
 
 echo ""
-printf "| %-24s | %-10s | %-11s | %-10s | %-12s |\n" "Solver" "Language" "Won" "Total Time" "Avg / Board"
-printf "| %-24s | %-10s | %11s | %10s | %12s |\n" "------------------------" "----------" "-----------" "----------" "------------"
-for row in "${ROWS[@]}"; do
-    echo "$row"
+printf "| %-16s | %-24s | %-11s | %-6s | %-10s | %-12s | %-12s |\n" "Corpus" "Solver" "Won" "Win %" "Total Time" "Avg / Board" "Avg / Won"
+printf "| %-16s | %-24s | %11s | %6s | %10s | %12s | %12s |\n" "----------------" "------------------------" "-----------" "------" "----------" "------------" "------------"
+for entry in "${CORPUSES[@]}"; do
+    cname="${entry%%:*}"
+    for row in "${ROWS[@]}"; do
+        if [[ "$row" == "| $cname "* ]]; then
+            echo "$row"
+        fi
+    done
 done
