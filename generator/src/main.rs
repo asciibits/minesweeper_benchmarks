@@ -19,7 +19,10 @@ fn generate_corpus(out_path: &Path, count: usize, mode: &str) {
             BoardConfig::new(30, 16, 125),
             HuntCriteria::no_guess().with_guesses(..=2),
         ),
-        _ => (BoardConfig::EXPERT, HuntCriteria::new()),
+        "easy" => (BoardConfig::EXPERT, HuntCriteria::easy()),
+        _ => {
+            panic!("Unrecognized corpus name: {mode}");
+        }
     };
     let mut hunter = BoardHunter::new(config, criteria);
 
