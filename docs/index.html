@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minesweeper Solver Benchmarks</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --header-bg: #161b22;
+      --hover-bg: #1f242c;
+      --accent: #58a6ff;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --fg: #1f2328;
+        --muted: #656d76;
+        --border: #d0d7de;
+        --header-bg: #f6f8fa;
+        --hover-bg: #eaeef2;
+        --accent: #0969da;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+    h1 { margin-bottom: 0.25rem; }
+    p.subtitle { color: var(--muted); margin-top: 0; }
+    .controls {
+      margin: 1rem 0;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    select {
+      background: var(--header-bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.95rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th {
+      background: var(--header-bg);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    th:hover { color: var(--accent); }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:hover td { background: var(--hover-bg); }
+    .sort-ind { margin-left: 0.35rem; font-size: 0.8em; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <h1>Minesweeper Solver Benchmarks</h1>
+  <p class="subtitle">Click any column header to sort. Filter by corpus below.</p>
+
+  <div class="controls">
+    <label for="corpus-filter">Corpus:</label>
+    <select id="corpus-filter">
+      <option value="all">All corpora</option>
+    </select>
+  </div>
+
+  <table id="bench-table">
+    <thead>
+      <tr>
+        <th data-key="corpus" data-type="str">Corpus<span class="sort-ind"></span></th>
+        <th data-key="solver" data-type="str">Solver<span class="sort-ind"></span></th>
+        <th data-key="won" data-type="num" class="num">Won<span class="sort-ind"></span></th>
+        <th data-key="winPct" data-type="num" class="num">Win %<span class="sort-ind"></span></th>
+        <th data-key="total" data-type="time" class="num">Total Time<span class="sort-ind"></span></th>
+        <th data-key="avgBoard" data-type="num" class="num">Avg / Board (us)<span class="sort-ind"></span></th>
+        <th data-key="avgWon" data-type="num" class="num">Avg / Won (us)<span class="sort-ind"></span></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const DATA = [
+      { corpus: "expert_easy", solver: "minesweeper_solver", won: 1000, boards: 1000, winPct: 100.0, total: "21.30ms", avgBoard: 21.30, avgWon: 21.29 },
+      { corpus: "expert_easy", solver: "DavidNHill/Minesweeper", won: 1000, boards: 1000, winPct: 100.0, total: "0.70s", avgBoard: 697.49, avgWon: 697.20 },
+      { corpus: "expert_easy", solver: "Simon Tatham mines.c", won: 1000, boards: 1000, winPct: 100.0, total: "222.76ms", avgBoard: 222.76, avgWon: 222.70 },
+      { corpus: "expert_easy", solver: "cpp_deterministic", won: 427, boards: 1000, winPct: 42.7, total: "63.39ms", avgBoard: 63.39, avgWon: 96.21 },
+
+      { corpus: "expert_hard_ng", solver: "minesweeper_solver", won: 200, boards: 200, winPct: 100.0, total: "4.68ms", avgBoard: 23.42, avgWon: 23.41 },
+      { corpus: "expert_hard_ng", solver: "DavidNHill/Minesweeper", won: 200, boards: 200, winPct: 100.0, total: "0.16s", avgBoard: 794.90, avgWon: 794.45 },
+      { corpus: "expert_hard_ng", solver: "Simon Tatham mines.c", won: 195, boards: 200, winPct: 97.5, total: "44.59ms", avgBoard: 222.96, avgWon: 223.82 },
+      { corpus: "expert_hard_ng", solver: "cpp_deterministic", won: 41, boards: 200, winPct: 20.5, total: "11.61ms", avgBoard: 58.06, avgWon: 86.36 },
+
+      { corpus: "expert_rand_zero", solver: "minesweeper_solver", won: 486, boards: 1000, winPct: 48.6, total: "45.81ms", avgBoard: 45.81, avgWon: 45.05 },
+      { corpus: "expert_rand_zero", solver: "DavidNHill/Minesweeper", won: 494, boards: 1000, winPct: 49.4, total: "4.63s", avgBoard: 4626.77, avgWon: 4456.99 },
+      { corpus: "expert_rand_zero", solver: "Simon Tatham mines.c", won: 113, boards: 1000, winPct: 11.3, total: "154.49ms", avgBoard: 154.49, avgWon: 219.61 },
+      { corpus: "expert_rand_zero", solver: "cpp_deterministic", won: 31, boards: 1000, winPct: 3.1, total: "45.63ms", avgBoard: 45.63, avgWon: 92.94 },
+
+      { corpus: "expert_rand_safe", solver: "minesweeper_solver", won: 364, boards: 1000, winPct: 36.4, total: "36.18ms", avgBoard: 36.18, avgWon: 52.03 },
+      { corpus: "expert_rand_safe", solver: "DavidNHill/Minesweeper", won: 353, boards: 1000, winPct: 35.3, total: "4.40s", avgBoard: 4403.27, avgWon: 5051.63 },
+      { corpus: "expert_rand_safe", solver: "Simon Tatham mines.c", won: 23, boards: 1000, winPct: 2.3, total: "30.82ms", avgBoard: 30.82, avgWon: 245.33 },
+      { corpus: "expert_rand_safe", solver: "cpp_deterministic", won: 7, boards: 1000, winPct: 0.7, total: "11.64ms", avgBoard: 11.64, avgWon: 147.71 },
+
+      { corpus: "beginner", solver: "minesweeper_solver", won: 958, boards: 1000, winPct: 95.8, total: "5.53ms", avgBoard: 5.53, avgWon: 5.43 },
+      { corpus: "beginner", solver: "DavidNHill/Minesweeper", won: 972, boards: 1000, winPct: 97.2, total: "0.20s", avgBoard: 196.07, avgWon: 155.04 },
+      { corpus: "beginner", solver: "Simon Tatham mines.c", won: 895, boards: 1000, winPct: 89.5, total: "27.67ms", avgBoard: 27.67, avgWon: 28.44 },
+      { corpus: "beginner", solver: "cpp_deterministic", won: 814, boards: 1000, winPct: 81.4, total: "5.15ms", avgBoard: 5.15, avgWon: 5.13 },
+
+      { corpus: "intermed", solver: "minesweeper_solver", won: 873, boards: 1000, winPct: 87.3, total: "13.58ms", avgBoard: 13.58, avgWon: 13.25 },
+      { corpus: "intermed", solver: "DavidNHill/Minesweeper", won: 877, boards: 1000, winPct: 87.7, total: "0.69s", avgBoard: 691.00, avgWon: 604.11 },
+      { corpus: "intermed", solver: "Simon Tatham mines.c", won: 687, boards: 1000, winPct: 68.7, total: "93.14ms", avgBoard: 93.14, avgWon: 101.11 },
+      { corpus: "intermed", solver: "cpp_deterministic", won: 525, boards: 1000, winPct: 52.5, total: "26.41ms", avgBoard: 26.41, avgWon: 28.76 },
+
+      { corpus: "large_50", solver: "minesweeper_solver", won: 58, boards: 200, winPct: 29.0, total: "50.69ms", avgBoard: 253.47, avgWon: 567.41 },
+      { corpus: "large_50", solver: "DavidNHill/Minesweeper", won: 65, boards: 200, winPct: 32.5, total: "2.13s", avgBoard: 10669.45, avgWon: 11177.03 },
+      { corpus: "large_50", solver: "Simon Tatham mines.c", won: 12, boards: 200, winPct: 6.0, total: "328.21ms", avgBoard: 1641.03, avgWon: 1951.51 },
+      { corpus: "large_50", solver: "cpp_deterministic", won: 6, boards: 200, winPct: 3.0, total: "152.37ms", avgBoard: 761.83, avgWon: 1213.15 },
+
+      { corpus: "expert_dense", solver: "minesweeper_solver", won: 141, boards: 200, winPct: 70.5, total: "6.55ms", avgBoard: 32.76, avgWon: 33.98 },
+      { corpus: "expert_dense", solver: "DavidNHill/Minesweeper", won: 124, boards: 200, winPct: 62.0, total: "0.61s", avgBoard: 3030.22, avgWon: 3399.76 },
+      { corpus: "expert_dense", solver: "Simon Tatham mines.c", won: 22, boards: 200, winPct: 11.0, total: "37.08ms", avgBoard: 185.38, avgWon: 224.16 },
+      { corpus: "expert_dense", solver: "cpp_deterministic", won: 0, boards: 200, winPct: 0.0, total: "9.60ms", avgBoard: 48.01, avgWon: 0.00 }
+    ];
+
+    const filterEl = document.getElementById("corpus-filter");
+    const tbody = document.querySelector("#bench-table tbody");
+    const headers = document.querySelectorAll("#bench-table th");
+
+    const corpora = [...new Set(DATA.map(d => d.corpus))];
+    corpora.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      filterEl.appendChild(opt);
+    });
+
+    let sortKey = null;
+    let sortDir = 1;
+
+    function parseMs(s) {
+      if (s.endsWith("ms")) return parseFloat(s);
+      if (s.endsWith("s")) return parseFloat(s) * 1000;
+      return parseFloat(s);
+    }
+
+    function render() {
+      const sel = filterEl.value;
+      let rows = DATA.filter(d => sel === "all" || d.corpus === sel);
+      if (sortKey) {
+        const th = [...headers].find(h => h.dataset.key === sortKey);
+        const type = th ? th.dataset.type : "str";
+        rows = [...rows].sort((a, b) => {
+          let va = a[sortKey], vb = b[sortKey];
+          if (type === "time") { va = parseMs(va); vb = parseMs(vb); }
+          if (type === "num" || type === "time") return (va - vb) * sortDir;
+          return String(va).localeCompare(String(vb)) * sortDir;
+        });
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.corpus}</td>
+          <td>${r.solver}</td>
+          <td class="num">${r.won} / ${r.boards}</td>
+          <td class="num">${r.winPct.toFixed(1)}%</td>
+          <td class="num">${r.total}</td>
+          <td class="num">${r.avgBoard.toFixed(2)} us</td>
+          <td class="num">${r.avgWon.toFixed(2)} us</td>
+        </tr>
+      `).join("");
+
+      headers.forEach(h => {
+        const ind = h.querySelector(".sort-ind");
+        ind.textContent = h.dataset.key === sortKey ? (sortDir === 1 ? "▲" : "▼") : "";
+      });
+    }
+
+    headers.forEach(h => {
+      h.addEventListener("click", () => {
+        const key = h.dataset.key;
+        if (sortKey === key) sortDir *= -1;
+        else { sortKey = key; sortDir = 1; }
+        render();
+      });
+    });
+
+    filterEl.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

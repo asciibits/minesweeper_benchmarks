@@ -4,16 +4,14 @@ Cross-language benchmark suite comparing `minesweeper_solver` against other open
 
 ## Solvers
 
-- **[minesweeper_solver](https://github.com/asciibits/minesweeper_solver)** (Rust) — *Author: asciibits*. High-performance Minesweeper solver and board hunter (`BoardHunter`) designed for fast deterministic deduction, probability calculation, and generating no-guess / difficulty-targeted playable boards.
+- **[minesweeper_solver](https://github.com/asciibits/minesweeper_solver)** (Rust) — *Author: Larry Sanderson (asciibits)*. High-performance Minesweeper solver and board hunter (`BoardHunter`) designed for fast deterministic deduction, probability calculation, and generating no-guess / difficulty-targeted playable boards.
 - **[DavidNHill/Minesweeper](https://github.com/DavidNHill/Minesweeper)** (Java) — *Author: DavidNHill*. Full-featured Minesweeper player and probability/CSP analyzer aimed at achieving maximum win rates on standard and custom boards.
 - **[Simon Tatham's `mines.c`](https://git.tartarus.org/simon/puzzles.git)** (C) — *Author: Simon Tatham*. The Minesweeper implementation from Simon Tatham's Portable Puzzle Collection; its deterministic `minesolve` routine was built to generate guaranteed-solvable (no-guess) boards.
 - **[Starwort/minesweeprs](https://github.com/Starwort/minesweeprs)** (Rust, optional via `--starwort` / `--all`) — *Author: Starwort*. Rust port of `@mrgriscom`'s advanced Minesweeper probability/CSP solver algorithm.
 - **[jesper-olsen/minesweeper-rs](https://github.com/jesper-olsen/minesweeper-rs)** (Rust, optional via `--jesper` / `--all`) — *Author: jesper-olsen*. Terminal-based Minesweeper game and engine featuring an iterative-scaling probability solver.
-- **`cpp_deterministic`** (C++20) — Minimal local baseline implementing single-point + coupled-pair subset reduction without probability guessing.
+- **`cpp_deterministic`** (C++20) — An AI generated baseline implementing single-point + coupled-pair subset reduction without probability guessing. The "lean, mean, no frills, never guesses" solver!
 
 ## Benchmark Results
-
-*(Note: GitHub Flavored Markdown does not support client-side sortable tables natively.)*
 
 | Corpus           | Solver                   | Won         | Win %  | Total Time | Avg / Board  | Avg / Won    |
 | ---------------- | ------------------------ | ----------- | ------ | ---------- | ------------ | ------------ |
