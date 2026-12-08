@@ -1,0 +1,6 @@
+# Starwort/minesweeprs uses `#![feature(generators, generator_trait)]` and
+# `std::ops::{Generator, GeneratorState}`, which were removed/renamed to
+# `coroutines` in Rust 1.75.0. Pinning to an older nightly toolchain keeps it
+# building without modifying the upstream solver crate.
+[toolchain]
+channel = "nightly-2023-10-01"
