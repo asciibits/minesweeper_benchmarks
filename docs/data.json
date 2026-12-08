@@ -22,9 +22,9 @@
       "won": 1000,
       "boards": 1000,
       "winPct": 100.0,
-      "total": "21.20ms",
-      "avgBoard": 21.2,
-      "avgWon": 21.19
+      "total": "21.31ms",
+      "avgBoard": 21.31,
+      "avgWon": 21.29
     },
     {
       "corpus": "expert_hard_ng",
@@ -32,69 +32,69 @@
       "won": 200,
       "boards": 200,
       "winPct": 100.0,
-      "total": "12.13ms",
-      "avgBoard": 60.66,
-      "avgWon": 60.63
+      "total": "12.70ms",
+      "avgBoard": 63.48,
+      "avgWon": 63.45
     },
     {
       "corpus": "expert_rand_zero",
       "solver": "asciibits/minesweeper_solver",
-      "won": 500,
+      "won": 493,
       "boards": 1000,
-      "winPct": 50.0,
-      "total": "99.17ms",
-      "avgBoard": 99.17,
-      "avgWon": 93.77
+      "winPct": 49.3,
+      "total": "46.21ms",
+      "avgBoard": 46.21,
+      "avgWon": 44.71
     },
     {
       "corpus": "expert_rand_safe",
       "solver": "asciibits/minesweeper_solver",
-      "won": 373,
+      "won": 340,
       "boards": 1000,
-      "winPct": 37.3,
-      "total": "102.74ms",
-      "avgBoard": 102.74,
-      "avgWon": 124.54
+      "winPct": 34.0,
+      "total": "38.54ms",
+      "avgBoard": 38.54,
+      "avgWon": 50.75
     },
     {
       "corpus": "beginner",
       "solver": "asciibits/minesweeper_solver",
-      "won": 960,
+      "won": 963,
       "boards": 1000,
-      "winPct": 96.0,
-      "total": "5.77ms",
-      "avgBoard": 5.77,
-      "avgWon": 5.33
+      "winPct": 96.3,
+      "total": "5.68ms",
+      "avgBoard": 5.68,
+      "avgWon": 5.6
     },
     {
       "corpus": "intermed",
       "solver": "asciibits/minesweeper_solver",
-      "won": 874,
+      "won": 869,
       "boards": 1000,
-      "winPct": 87.4,
-      "total": "25.20ms",
-      "avgBoard": 25.2,
-      "avgWon": 23.73
+      "winPct": 86.9,
+      "total": "13.67ms",
+      "avgBoard": 13.67,
+      "avgWon": 13.51
     },
     {
       "corpus": "large_50",
       "solver": "asciibits/minesweeper_solver",
-      "won": 58,
+      "won": 63,
       "boards": 200,
-      "winPct": 29.0,
-      "total": "52.23ms",
-      "avgBoard": 261.17,
-      "avgWon": 196.38
+      "winPct": 31.5,
+      "total": "31.29ms",
+      "avgBoard": 156.43,
+      "avgWon": 132.34
     },
     {
       "corpus": "expert_dense",
       "solver": "asciibits/minesweeper_solver",
-      "won": 130,
+      "won": 133,
       "boards": 200,
-      "winPct": 65.0,
-      "total": "14.06ms",
-      "avgBoard": 70.3,
-      "avgWon": 74.55
+      "winPct": 66.5,
+      "total": "6.96ms",
+      "avgBoard": 34.79,
+      "avgWon": 36.3
     },
     {
       "corpus": "expert_easy",
@@ -102,9 +102,9 @@
       "won": 1000,
       "boards": 1000,
       "winPct": 100.0,
-      "total": "0.66s",
-      "avgBoard": 658.01,
-      "avgWon": 657.73
+      "total": "0.68s",
+      "avgBoard": 678.83,
+      "avgWon": 678.57
     },
     {
       "corpus": "expert_hard_ng",
@@ -112,69 +112,69 @@
       "won": 200,
       "boards": 200,
       "winPct": 100.0,
-      "total": "0.28s",
-      "avgBoard": 1419.89,
-      "avgWon": 1419.45
+      "total": "0.31s",
+      "avgBoard": 1556.52,
+      "avgWon": 1555.95
     },
     {
       "corpus": "expert_rand_zero",
       "solver": "DavidNHill/Minesweeper",
-      "won": 494,
+      "won": 522,
       "boards": 1000,
-      "winPct": 49.4,
-      "total": "4.57s",
-      "avgBoard": 4565.55,
-      "avgWon": 4391.88
+      "winPct": 52.2,
+      "total": "5.68s",
+      "avgBoard": 5681.65,
+      "avgWon": 5744.36
     },
     {
       "corpus": "expert_rand_safe",
       "solver": "DavidNHill/Minesweeper",
-      "won": 353,
+      "won": 383,
       "boards": 1000,
-      "winPct": 35.3,
-      "total": "4.34s",
-      "avgBoard": 4341.46,
-      "avgWon": 4978.47
+      "winPct": 38.3,
+      "total": "4.84s",
+      "avgBoard": 4841.43,
+      "avgWon": 5848.78
     },
     {
       "corpus": "beginner",
       "solver": "DavidNHill/Minesweeper",
-      "won": 972,
+      "won": 968,
       "boards": 1000,
-      "winPct": 97.2,
-      "total": "0.20s",
-      "avgBoard": 198.34,
-      "avgWon": 157.8
+      "winPct": 96.8,
+      "total": "0.34s",
+      "avgBoard": 338.62,
+      "avgWon": 335.89
     },
     {
       "corpus": "intermed",
       "solver": "DavidNHill/Minesweeper",
-      "won": 877,
+      "won": 867,
       "boards": 1000,
-      "winPct": 87.7,
-      "total": "0.73s",
-      "avgBoard": 726.13,
-      "avgWon": 636.03
+      "winPct": 86.7,
+      "total": "0.80s",
+      "avgBoard": 801.3,
+      "avgWon": 638.08
     },
     {
       "corpus": "large_50",
       "solver": "DavidNHill/Minesweeper",
-      "won": 65,
+      "won": 61,
       "boards": 200,
-      "winPct": 32.5,
-      "total": "2.08s",
-      "avgBoard": 10383.41,
-      "avgWon": 10889.85
+      "winPct": 30.5,
+      "total": "2.32s",
+      "avgBoard": 11582.59,
+      "avgWon": 15122.24
     },
     {
       "corpus": "expert_dense",
       "solver": "DavidNHill/Minesweeper",
-      "won": 124,
+      "won": 139,
       "boards": 200,
-      "winPct": 62.0,
-      "total": "0.64s",
-      "avgBoard": 3220.51,
-      "avgWon": 3575.28
+      "winPct": 69.5,
+      "total": "0.68s",
+      "avgBoard": 3395.83,
+      "avgWon": 3898.0
     },
     {
       "corpus": "expert_easy",
@@ -182,79 +182,79 @@
       "won": 1000,
       "boards": 1000,
       "winPct": 100.0,
-      "total": "214.65ms",
-      "avgBoard": 214.65,
-      "avgWon": 214.61
+      "total": "232.30ms",
+      "avgBoard": 232.3,
+      "avgWon": 232.25
     },
     {
       "corpus": "expert_hard_ng",
       "solver": "Simon Tatham mines.c",
-      "won": 104,
+      "won": 103,
       "boards": 200,
-      "winPct": 52.0,
-      "total": "43.33ms",
-      "avgBoard": 216.65,
-      "avgWon": 255.44
+      "winPct": 51.5,
+      "total": "46.11ms",
+      "avgBoard": 230.57,
+      "avgWon": 263.61
     },
     {
       "corpus": "expert_rand_zero",
       "solver": "Simon Tatham mines.c",
-      "won": 113,
+      "won": 139,
       "boards": 1000,
-      "winPct": 11.3,
-      "total": "151.39ms",
-      "avgBoard": 151.39,
-      "avgWon": 215.36
+      "winPct": 13.9,
+      "total": "161.73ms",
+      "avgBoard": 161.73,
+      "avgWon": 229.22
     },
     {
       "corpus": "expert_rand_safe",
+      "solver": "Simon Tatham mines.c",
+      "won": 30,
+      "boards": 1000,
+      "winPct": 3.0,
+      "total": "32.34ms",
+      "avgBoard": 32.34,
+      "avgWon": 226.73
+    },
+    {
+      "corpus": "beginner",
+      "solver": "Simon Tatham mines.c",
+      "won": 897,
+      "boards": 1000,
+      "winPct": 89.7,
+      "total": "24.51ms",
+      "avgBoard": 24.51,
+      "avgWon": 25.08
+    },
+    {
+      "corpus": "intermed",
+      "solver": "Simon Tatham mines.c",
+      "won": 672,
+      "boards": 1000,
+      "winPct": 67.2,
+      "total": "94.57ms",
+      "avgBoard": 94.57,
+      "avgWon": 101.47
+    },
+    {
+      "corpus": "large_50",
+      "solver": "Simon Tatham mines.c",
+      "won": 8,
+      "boards": 200,
+      "winPct": 4.0,
+      "total": "341.68ms",
+      "avgBoard": 1708.38,
+      "avgWon": 2070.75
+    },
+    {
+      "corpus": "expert_dense",
       "solver": "Simon Tatham mines.c",
       "won": 23,
-      "boards": 1000,
-      "winPct": 2.3,
-      "total": "31.37ms",
-      "avgBoard": 31.37,
-      "avgWon": 237.4
-    },
-    {
-      "corpus": "beginner",
-      "solver": "Simon Tatham mines.c",
-      "won": 895,
-      "boards": 1000,
-      "winPct": 89.5,
-      "total": "22.81ms",
-      "avgBoard": 22.81,
-      "avgWon": 23.59
-    },
-    {
-      "corpus": "intermed",
-      "solver": "Simon Tatham mines.c",
-      "won": 687,
-      "boards": 1000,
-      "winPct": 68.7,
-      "total": "91.16ms",
-      "avgBoard": 91.16,
-      "avgWon": 99.06
-    },
-    {
-      "corpus": "large_50",
-      "solver": "Simon Tatham mines.c",
-      "won": 12,
       "boards": 200,
-      "winPct": 6.0,
-      "total": "325.00ms",
-      "avgBoard": 1625.0,
-      "avgWon": 1939.23
-    },
-    {
-      "corpus": "expert_dense",
-      "solver": "Simon Tatham mines.c",
-      "won": 22,
-      "boards": 200,
-      "winPct": 11.0,
-      "total": "36.54ms",
-      "avgBoard": 182.7,
-      "avgWon": 220.24
+      "winPct": 11.5,
+      "total": "36.39ms",
+      "avgBoard": 181.93,
+      "avgWon": 221.34
     },
     {
       "corpus": "expert_easy",
@@ -262,9 +262,9 @@
       "won": 1000,
       "boards": 1000,
       "winPct": 100.0,
-      "total": "16.49s",
-      "avgBoard": 16485.93,
-      "avgWon": 16485.88
+      "total": "16.59s",
+      "avgBoard": 16590.17,
+      "avgWon": 16590.12
     },
     {
       "corpus": "expert_hard_ng",
@@ -272,159 +272,159 @@
       "won": 200,
       "boards": 200,
       "winPct": 100.0,
-      "total": "8.54s",
-      "avgBoard": 42723.14,
-      "avgWon": 42723.06
+      "total": "8.72s",
+      "avgBoard": 43612.02,
+      "avgWon": 43611.88
     },
     {
       "corpus": "expert_rand_zero",
       "solver": "Starwort/minesweeprs",
-      "won": 120,
+      "won": 144,
       "boards": 1000,
-      "winPct": 12.0,
-      "total": "17.02s",
-      "avgBoard": 17025.0,
-      "avgWon": 16324.42
+      "winPct": 14.4,
+      "total": "17.82s",
+      "avgBoard": 17823.42,
+      "avgWon": 17656.34
     },
     {
       "corpus": "expert_rand_safe",
       "solver": "Starwort/minesweeprs",
-      "won": 25,
+      "won": 30,
       "boards": 1000,
-      "winPct": 2.5,
-      "total": "3.44s",
-      "avgBoard": 3435.04,
-      "avgWon": 17407.05
+      "winPct": 3.0,
+      "total": "4.00s",
+      "avgBoard": 3995.93,
+      "avgWon": 16745.97
     },
     {
       "corpus": "beginner",
       "solver": "Starwort/minesweeprs",
-      "won": 896,
+      "won": 899,
       "boards": 1000,
-      "winPct": 89.6,
-      "total": "677.71ms",
-      "avgBoard": 677.71,
-      "avgWon": 579.95
+      "winPct": 89.9,
+      "total": "791.53ms",
+      "avgBoard": 791.53,
+      "avgWon": 677.78
     },
     {
       "corpus": "intermed",
       "solver": "Starwort/minesweeprs",
-      "won": 692,
+      "won": 675,
       "boards": 1000,
-      "winPct": 69.2,
-      "total": "3.92s",
-      "avgBoard": 3915.57,
-      "avgWon": 3715.09
+      "winPct": 67.5,
+      "total": "3.94s",
+      "avgBoard": 3944.29,
+      "avgWon": 3614.12
     },
     {
       "corpus": "large_50",
       "solver": "Starwort/minesweeprs",
-      "won": 13,
+      "won": 11,
       "boards": 200,
-      "winPct": 6.5,
-      "total": "25.15s",
-      "avgBoard": 125738.1,
-      "avgWon": 82474.51
+      "winPct": 5.5,
+      "total": "25.52s",
+      "avgBoard": 127599.24,
+      "avgWon": 125804.14
     },
     {
       "corpus": "expert_dense",
       "solver": "Starwort/minesweeprs",
-      "won": 22,
+      "won": 30,
       "boards": 200,
-      "winPct": 11.0,
-      "total": "5.38s",
-      "avgBoard": 26906.58,
-      "avgWon": 31470.55
+      "winPct": 15.0,
+      "total": "7.83s",
+      "avgBoard": 39153.75,
+      "avgWon": 26018.8
     },
     {
       "corpus": "expert_easy",
       "solver": "jesper-olsen/minesweeper",
-      "won": 998,
+      "won": 997,
       "boards": 1000,
-      "winPct": 99.8,
-      "total": "29.22s",
-      "avgBoard": 29222.33,
-      "avgWon": 29235.05
+      "winPct": 99.7,
+      "total": "29.34s",
+      "avgBoard": 29336.02,
+      "avgWon": 29375.91
     },
     {
       "corpus": "expert_hard_ng",
       "solver": "jesper-olsen/minesweeper",
-      "won": 185,
+      "won": 190,
       "boards": 200,
-      "winPct": 92.5,
-      "total": "6.22s",
-      "avgBoard": 31082.21,
-      "avgWon": 31484.64
+      "winPct": 95.0,
+      "total": "6.33s",
+      "avgBoard": 31642.24,
+      "avgWon": 32328.58
     },
     {
       "corpus": "expert_rand_zero",
       "solver": "jesper-olsen/minesweeper",
-      "won": 419,
+      "won": 448,
       "boards": 1000,
-      "winPct": 41.9,
-      "total": "24.20s",
-      "avgBoard": 24196.93,
-      "avgWon": 28706.54
+      "winPct": 44.8,
+      "total": "25.25s",
+      "avgBoard": 25245.95,
+      "avgWon": 29616.05
     },
     {
       "corpus": "expert_rand_safe",
       "solver": "jesper-olsen/minesweeper",
-      "won": 324,
+      "won": 300,
       "boards": 1000,
-      "winPct": 32.4,
-      "total": "16.60s",
-      "avgBoard": 16600.72,
-      "avgWon": 29492.8
+      "winPct": 30.0,
+      "total": "17.50s",
+      "avgBoard": 17498.78,
+      "avgWon": 30242.07
     },
     {
       "corpus": "beginner",
       "solver": "jesper-olsen/minesweeper",
-      "won": 950,
+      "won": 968,
       "boards": 1000,
-      "winPct": 95.0,
-      "total": "380.67ms",
-      "avgBoard": 380.67,
-      "avgWon": 386.53
+      "winPct": 96.8,
+      "total": "403.44ms",
+      "avgBoard": 403.44,
+      "avgWon": 407.8
     },
     {
       "corpus": "intermed",
       "solver": "jesper-olsen/minesweeper",
-      "won": 871,
+      "won": 861,
       "boards": 1000,
-      "winPct": 87.1,
-      "total": "5.46s",
-      "avgBoard": 5460.21,
-      "avgWon": 5579.82
+      "winPct": 86.1,
+      "total": "5.57s",
+      "avgBoard": 5566.76,
+      "avgWon": 5699.28
     },
     {
       "corpus": "large_50",
       "solver": "jesper-olsen/minesweeper",
-      "won": 60,
+      "won": 49,
       "boards": 200,
-      "winPct": 30.0,
-      "total": "141.46s",
-      "avgBoard": 707286.91,
-      "avgWon": 775917.27
+      "winPct": 24.5,
+      "total": "140.98s",
+      "avgBoard": 704883.06,
+      "avgWon": 760013.7
     },
     {
       "corpus": "expert_dense",
       "solver": "jesper-olsen/minesweeper",
-      "won": 110,
+      "won": 120,
       "boards": 200,
-      "winPct": 55.0,
-      "total": "7.39s",
-      "avgBoard": 36945.23,
-      "avgWon": 39528.34
+      "winPct": 60.0,
+      "total": "7.02s",
+      "avgBoard": 35097.46,
+      "avgWon": 37850.88
     },
     {
       "corpus": "expert_easy",
       "solver": "Tiny AI deterministic",
-      "won": 427,
+      "won": 456,
       "boards": 1000,
-      "winPct": 42.7,
-      "total": "58.31ms",
-      "avgBoard": 58.31,
-      "avgWon": 89.4
+      "winPct": 45.6,
+      "total": "57.96ms",
+      "avgBoard": 57.96,
+      "avgWon": 85.59
     },
     {
       "corpus": "expert_hard_ng",
@@ -432,59 +432,59 @@
       "won": 0,
       "boards": 200,
       "winPct": 0.0,
-      "total": "11.09ms",
-      "avgBoard": 55.45,
+      "total": "12.03ms",
+      "avgBoard": 60.14,
       "avgWon": 0.0
     },
     {
       "corpus": "expert_rand_zero",
       "solver": "Tiny AI deterministic",
-      "won": 31,
+      "won": 50,
       "boards": 1000,
-      "winPct": 3.1,
-      "total": "43.90ms",
-      "avgBoard": 43.9,
-      "avgWon": 87.87
+      "winPct": 5.0,
+      "total": "46.73ms",
+      "avgBoard": 46.73,
+      "avgWon": 91.93
     },
     {
       "corpus": "expert_rand_safe",
       "solver": "Tiny AI deterministic",
-      "won": 7,
+      "won": 10,
       "boards": 1000,
-      "winPct": 0.7,
-      "total": "9.00ms",
-      "avgBoard": 9.0,
-      "avgWon": 111.11
+      "winPct": 1.0,
+      "total": "12.84ms",
+      "avgBoard": 12.84,
+      "avgWon": 130.02
     },
     {
       "corpus": "beginner",
       "solver": "Tiny AI deterministic",
-      "won": 814,
+      "won": 805,
       "boards": 1000,
-      "winPct": 81.4,
-      "total": "5.11ms",
-      "avgBoard": 5.11,
-      "avgWon": 5.09
+      "winPct": 80.5,
+      "total": "3.58ms",
+      "avgBoard": 3.58,
+      "avgWon": 3.56
     },
     {
       "corpus": "intermed",
       "solver": "Tiny AI deterministic",
-      "won": 525,
+      "won": 519,
       "boards": 1000,
-      "winPct": 52.5,
-      "total": "20.30ms",
-      "avgBoard": 20.3,
-      "avgWon": 20.69
+      "winPct": 51.9,
+      "total": "18.18ms",
+      "avgBoard": 18.18,
+      "avgWon": 19.68
     },
     {
       "corpus": "large_50",
       "solver": "Tiny AI deterministic",
-      "won": 6,
+      "won": 1,
       "boards": 200,
-      "winPct": 3.0,
-      "total": "147.12ms",
-      "avgBoard": 735.59,
-      "avgWon": 1168.9
+      "winPct": 0.5,
+      "total": "138.48ms",
+      "avgBoard": 692.38,
+      "avgWon": 750.47
     },
     {
       "corpus": "expert_dense",
@@ -492,8 +492,8 @@
       "won": 0,
       "boards": 200,
       "winPct": 0.0,
-      "total": "7.01ms",
-      "avgBoard": 35.04,
+      "total": "5.03ms",
+      "avgBoard": 25.17,
       "avgWon": 0.0
     }
   ]
