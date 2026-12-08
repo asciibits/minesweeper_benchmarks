@@ -7,7 +7,7 @@
 #include <time.h>
 
 /* Include Simon Tatham's mines.c directly to access static minesolve() */
-#include "../../solvers/puzzles/mines.c"
+#include "../../solvers/tatham/mines.c"
 
 typedef struct {
     int w;
