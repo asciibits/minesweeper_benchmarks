@@ -358,52 +358,76 @@ done
 
 if [ "$UPDATE_JSON" = "1" ] && [ ${#JSON_ROWS[@]} -gt 0 ]; then
     DATA_JSON="$ROOT_DIR/docs/data.json"
-    NEW_JSON="$(printf '%s\n' "${JSON_ROWS[@]}")"
-    python3 - "$DATA_JSON" "$NEW_JSON" <<'PYEOF'
-import json, os, platform, sys
+    SYS_CPU="$(awk -F: '/^model name/{gsub(/^[ \t]+/, "", $2); print $2; exit}' /proc/cpuinfo 2>/dev/null || uname -p)"
+    SYS_CORES="$(nproc 2>/dev/null || echo 0)"
+    SYS_OS="$(awk -F= '/^PRETTY_NAME=/{gsub(/"/, "", $2); print $2; exit}' /etc/os-release 2>/dev/null || uname -s)"
+    SYS_KERNEL="$(uname -srm)"
 
-path = sys.argv[1]
-new_lines = [line for line in sys.argv[2].splitlines() if line.strip()]
-new_rows = [json.loads(line) for line in new_lines]
+    NEW_ROWS_FILE="$(mktemp)"
+    printf '%s\n' "${JSON_ROWS[@]}" > "$NEW_ROWS_FILE"
 
-cpu = platform.processor() or "unknown"
-try:
-    with open("/proc/cpuinfo", "r", encoding="utf-8") as f:
-        for line in f:
-            if line.startswith("model name"):
-                cpu = line.split(":", 1)[1].strip()
-                break
-except OSError:
-    pass
-
-os_name = platform.system()
-try:
-    with open("/etc/os-release", "r", encoding="utf-8") as f:
-        for line in f:
-            if line.startswith("PRETTY_NAME="):
-                os_name = line.split("=", 1)[1].strip().strip('"')
-                break
-except OSError:
-    pass
-
-with open(path, "r", encoding="utf-8") as f:
-    doc = json.load(f)
-
-doc["system"] = {
-    "cpu": cpu,
-    "cores": os.cpu_count() or 0,
-    "os": os_name,
-    "kernel": f"{platform.system()} {platform.release()} {platform.machine()}",
-}
-
-existing = doc.get("results", [])
-updated_keys = {(r["corpus"], r["solver"]) for r in new_rows}
-merged = [r for r in existing if (r["corpus"], r["solver"]) not in updated_keys] + new_rows
-doc["results"] = merged
-
-with open(path, "w", encoding="utf-8") as f:
-    json.dump(doc, f, indent=2)
-    f.write("\n")
-PYEOF
+    TMP_JSON="$(mktemp)"
+    awk -v new_file="$NEW_ROWS_FILE" \
+        -v cpu="$SYS_CPU" -v cores="$SYS_CORES" -v os="$SYS_OS" -v kernel="$SYS_KERNEL" '
+    BEGIN {
+        while ((getline line < new_file) > 0) {
+            if (line == "") continue
+            new_rows[++n_new] = line
+            c = line; sub(/.*"corpus":[[:space:]]*"/, "", c); sub(/".*/, "", c)
+            s = line; sub(/.*"solver":[[:space:]]*"/, "", s); sub(/".*/, "", s)
+            seen[c SUBSEP s] = 1
+        }
+        close(new_file)
+        in_sys = 0
+        in_res = 0
+    }
+    /"system"[[:space:]]*:[[:space:]]*\{/ {
+        print "  \"system\": {"
+        printf "    \"cpu\": \"%s\",\n", cpu
+        printf "    \"cores\": %s,\n", cores
+        printf "    \"os\": \"%s\",\n", os
+        printf "    \"kernel\": \"%s\"\n", kernel
+        print "  },"
+        in_sys = 1
+        next
+    }
+    in_sys {
+        if (/^[[:space:]]*\},?[[:space:]]*$/) in_sys = 0
+        next
+    }
+    /"results"[[:space:]]*:[[:space:]]*\[/ {
+        print $0
+        in_res = 1
+        next
+    }
+    in_res {
+        if (/^[[:space:]]*\]/) {
+            for (i = 1; i <= n_keep; i++) {
+                printf "    %s,\n", keep[i]
+            }
+            for (i = 1; i <= n_new; i++) {
+                comma = (i < n_new) ? "," : ""
+                printf "    %s%s\n", new_rows[i], comma
+            }
+            print $0
+            in_res = 0
+            next
+        }
+        if (/\{/) {
+            c = $0; sub(/.*"corpus":[[:space:]]*"/, "", c); sub(/".*/, "", c)
+            s = $0; sub(/.*"solver":[[:space:]]*"/, "", s); sub(/".*/, "", s)
+            if (!((c SUBSEP s) in seen)) {
+                line = $0
+                sub(/^[[:space:]]+/, "", line)
+                sub(/,[[:space:]]*$/, "", line)
+                keep[++n_keep] = line
+            }
+        }
+        next
+    }
+    { print }
+    ' "$DATA_JSON" > "$TMP_JSON"
+    mv "$TMP_JSON" "$DATA_JSON"
+    rm -f "$NEW_ROWS_FILE"
     echo "Updated $DATA_JSON" >&2
 fi

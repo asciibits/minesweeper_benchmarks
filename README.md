@@ -53,3 +53,15 @@ To ensure each solver runs at its best:
 ```
 
 Pass `--starwort`, `--jesper`, or `--all` to include the slower optional solvers.
+
+## Prerequisites
+
+`run_all.sh` automatically clones/updates the solver repositories into `solvers/` and generates any missing data sets into `corpus/`. You only need the following tools installed:
+
+- **Required**:
+  - `git`, `bash`, `awk`
+  - **Rust** (`rustup` + `cargo`) — required for `generator/` and `asciibits` (if you run `--starwort`, `rustup` will also auto-install `nightly-2023-10-01` via `harnesses/starwort/rust-toolchain.toml`).
+- **Optional** (if missing, `run_all.sh` skips that solver cleanly):
+  - **Java JDK** (`javac` + `java`) — for `davidnhill`
+  - **GCC** (`gcc`) — for `tatham`
+  - **G++** (`g++` with C++20) — for `tinyai`
